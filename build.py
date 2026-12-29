@@ -3,9 +3,11 @@
 Beyond plain Markdown (headings, lists, tables, bold, italic, code, links, quotes) a line may be:
   !film file | caption             a film with sound and controls
   !loop file | caption             a short silent film that repeats while it is in view
+  !picture file | caption          a still picture
   !youtube id | title | length     loads YouTube only when it is pressed
   !chapters id | 0:17 words | ...  links to moments of that film
   !watch id 5:09                   a small button to one moment
+Lines between two lines of ``` are shown as they are, for copying.
 """
 import html
 import json
@@ -13,9 +15,9 @@ import pathlib
 import re
 
 HERE = pathlib.Path(__file__).parent
-ORDER = ["posefill", "glyph", "bmixer"]
+ORDER = ["posefill", "glyph", "anime-hair-studio", "tilesnap", "celtrace", "bmixer"]
 SHOP = "https://gizmoneko.gumroad.com"
-KEYS = {"N", "M", "I", "G", "Space", "Shift", "Alt", "A", "P", "Ctrl", "Tab"}
+KEYS = {"N", "M", "I", "G", "Space", "Shift", "Alt", "A", "P", "Ctrl", "Tab", "S", "X", "Z", "Esc", "Wheel"}
 
 
 def seconds(t):
@@ -67,6 +69,8 @@ def special(line):
         still = p[0].replace(".mp4", ".jpg")
         first = f' poster="../media/{still}" src="../media/{p[0]}"' if (HERE / "media" / still).exists() else f' src="../media/{p[0]}#t=0.1"'
         return f'<figure class="{kind}"><video {extra} {size(p[0])}{first}></video><figcaption>{inline(p[1])}</figcaption></figure>'
+    if kind == "picture":
+        return f'<figure class="picture"><img src="../media/{p[0]}" alt="" loading="lazy"><figcaption>{inline(p[1])}</figcaption></figure>'
     if kind == "youtube":
         return (f'<figure class="tube"><a href="https://www.youtube.com/watch?v={p[0]}" data-tube="{p[0]}"><img src="https://i.ytimg.com/vi/{p[0]}/hqdefault.jpg" alt="" loading="lazy" width="480" height="360">'
                 f'<i></i></a><figcaption>{inline(p[1])}<span>{p[2]}</span></figcaption></figure>')
@@ -102,6 +106,11 @@ def convert(text):
             sections.append([level, name, title, ""])
             out.append(f'<h{level} id="{name}"><a href="#{name}">{inline(title)}</a></h{level}>')
             i += 1
+        elif s.startswith("```"):
+            end = lines.index("```", i + 1)
+            said(" ".join(lines[i + 1:end]))
+            out.append(f"<pre><code>{html.escape(chr(10).join(lines[i + 1:end]))}</code></pre>")
+            i = end + 1
         elif s.startswith("!"):
             row = []
             kind = s.split(" ")[0]
@@ -134,7 +143,7 @@ def convert(text):
             out.append(f"<{tag}>{''.join(items)}</{tag}>")
         else:
             words = []
-            while i < len(lines) and lines[i].strip() and not re.match(r"[#!>|]|(\d+\.|-) ", lines[i]):
+            while i < len(lines) and lines[i].strip() and not re.match(r"```|[#!>|]|(\d+\.|-) ", lines[i]):
                 words.append(lines[i])
                 i += 1
             said(" ".join(words))
@@ -191,9 +200,9 @@ for n, key in enumerate(ORDER):
 
 cards = "".join(f'<a class="box {k}" href="{k}/"><img src="media/cover-{k}.webp" alt="" width="1200" height="600"><span><b>{PAGES[k]["title"]}</b>{PAGES[k]["line"]}</span></a>' for k in ORDER)
 start = f'<main id="main" class="start"><h1>What are you working with?</h1><div class="boxes">{cards}</div></main>'
-(HERE / "index.html").write_text(page("gizmoNeko documentation", start, "", about="How to use the gizmoNeko tools for Blender: PoseFill AI, Glyph and BMixer."), encoding="utf-8", newline="\n")
+(HERE / "index.html").write_text(page("gizmoNeko documentation", start, "", about="How to use the gizmoNeko tools for Blender: " + ", ".join(PAGES[k]["title"] for k in ORDER) + "."), encoding="utf-8", newline="\n")
 (HERE / "assets" / "search.json").write_text(json.dumps(search, ensure_ascii=False), encoding="utf-8", newline="\n")
 
-need = {m for p in PAGES.values() for m in re.findall(r"^!(?:film|loop) (\S+)", p["text"], re.M)} | {f"cover-{k}.webp" for k in ORDER}
+need = {m for p in PAGES.values() for m in re.findall(r"^!(?:film|loop|picture) (\S+)", p["text"], re.M)} | {f"cover-{k}.webp" for k in ORDER}
 missing = sorted(x for x in need if not (HERE / "media" / x).exists())
 print(len(search), "sections;", "missing:" if missing else "nothing missing", *missing)

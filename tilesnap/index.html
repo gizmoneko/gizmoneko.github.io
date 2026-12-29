@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TileSnap documentation, gizmoNeko</title>
+<meta name="description" content="Paint 3D worlds from any tileset">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the text</a>
+<header class="bar"><a class="home" href="../"><img src="../assets/logo.svg" alt="" width="34" height="34">gizmoNeko <span>docs</span></a>
+<nav aria-label="Products"><a href="../posefill/">PoseFill AI</a><a href="../glyph/">Glyph</a><a href="../anime-hair-studio/">Anime Hair Studio</a><a href="../tilesnap/" aria-current=page>TileSnap</a><a href="../celtrace/">CelTrace</a><a href="../bmixer/">BMixer+</a></nav>
+<div class="find"><input type="search" placeholder="Search" aria-label="Search the documentation" autocomplete="off"><div class="hits" hidden></div></div>
+<a class="shop" href="https://gizmoneko.gumroad.com">Shop</a></header>
+<div class="page tilesnap">
+<nav class="toc" aria-label="On this page"><details open><summary>On this page</summary><ol><li class="l2"><a href="#start-here">Start here</a></li><li class="l3"><a href="#install">Install</a></li><li class="l3"><a href="#what-the-files-are">What the files are</a></li><li class="l2"><a href="#your-first-scene">Your first scene</a></li><li class="l2"><a href="#the-tileset-viewer">The tileset viewer</a></li><li class="l3"><a href="#your-own-tilesets">Your own tilesets</a></li><li class="l2"><a href="#build">Build</a></li><li class="l3"><a href="#three-ways-to-work">Three ways to work</a></li><li class="l3"><a href="#seven-brushes">Seven brushes</a></li><li class="l2"><a href="#where-a-tile-lands">Where a tile lands</a></li><li class="l3"><a href="#turn-and-tilt">Turn and tilt</a></li><li class="l2"><a href="#autotiling">Autotiling</a></li><li class="l2"><a href="#the-20-tilesets">The 20 tilesets</a></li><li class="l2"><a href="#presets">Presets</a></li><li class="l2"><a href="#into-your-game">Into your game</a></li><li class="l2"><a href="#build-with-an-ai-assistant">Build with an AI assistant</a></li><li class="l2"><a href="#updates">Updates</a></li><li class="l2"><a href="#if-something-goes-wrong">If something goes wrong</a></li><li class="l2"><a href="#licenses">Licenses</a></li></ol></details></nav>
+<main id="main"><div class="title"><h1>TileSnap</h1><p>Paint 3D worlds from any tileset</p><p class="needs">Blender 4.2 LTS or newer · Windows, macOS and Linux</p></div>
+<h2 id="start-here"><a href="#start-here">Start here</a></h2>
+<p>Pick tiles from a picture and click them into the 3D view. TileSnap builds real geometry with the texture on it while you paint, without modeling or unwrapping.</p>
+<figure class="film"><video controls preload=metadata width="1600" height="900" poster="../media/tilesnap-shrine.jpg" src="../media/tilesnap-shrine.mp4"></video><figcaption>A shrine by the sea, built from one tileset</figcaption></figure>
+<h3 id="install"><a href="#install">Install</a></h3>
+<ol><li>In Blender open <strong>Edit &gt; Preferences &gt; Get Extensions</strong>. In the menu at the top right choose <strong>Install from Disk…</strong> and pick the <code>tilesnap</code> zip. Don't unpack it.</li><li>In the 3D Viewport press <kbd>N</kbd> and open the <strong>Tileset</strong> tab.</li></ol>
+<h3 id="what-the-files-are"><a href="#what-the-files-are">What the files are</a></h3>
+<div class=table><table><thead><tr><th>File</th><th>What it is</th></tr></thead><tbody><tr><td><code>tilesnap-0.1.0.zip</code></td><td>The add-on. This is all you need to start.</td></tr><tr><td><code>TileSnap_Free_Tilesets.zip</code></td><td>20 tilesets to build with. Unpack it anywhere, for example in your Documents folder. <a href="#the-20-tilesets">What is in it</a></td></tr><tr><td><code>tilesnap_mcp-0.1.0.zip</code></td><td>Only for <a href="#build-with-an-ai-assistant">building with an AI assistant</a>.</td></tr></tbody></table></div>
+<h2 id="your-first-scene"><a href="#your-first-scene">Your first scene</a></h2>
+<ol><li>In the <strong>Tileset</strong> tab press <strong>Start</strong>. The tileset viewer appears in the viewport.</li><li>Press <strong>Import to Slot A</strong> and choose a tileset, for example <code>farm.png</code> from the folder <code>farm</code>.</li><li>Switch on <strong>Edit</strong>. Under <strong>Tileset Settings</strong> set <em>Columns</em> 10, <em>Rows</em> 8, <em>Cell Width</em> 32 and <em>Cell Height</em> 32.</li><li>Switch back to <strong>Build</strong>. Click a tile in the viewer, then click in the viewport. Hold the button to go on painting.</li><li>Press <kbd>Z</kbd> and choose <em>Material Preview</em> to see the textures.</li><li><kbd>Esc</kbd> or <strong>Stop</strong> ends it.</li></ol>
+<figure class="loop"><video muted loop playsinline preload=metadata data-loop width="1278" height="794" src="../media/tilesnap-paint.mp4#t=0.1"></video><figcaption>Drag open a whole field, or click tile by tile</figcaption></figure>
+<p>Everything you build goes into one object, <code>TilesetMesh</code>. <kbd>Ctrl</kbd> <kbd>Z</kbd> works while you paint.</p>
+<aside>All 20 tilesets have the same grid of 10 x 8. Save it once as a <a href="#presets">preset</a>, and the next one is ready with a click.</aside>
+<h2 id="the-tileset-viewer"><a href="#the-tileset-viewer">The tileset viewer</a></h2>
+<ul><li><strong>Pick:</strong> click a cell, or drag over several to place them as one block.</li><li><strong>Move and resize:</strong> drag the title bar, or a corner. If it is gone, switch on <strong>Edit</strong> and press <strong>Reset Viewer Position</strong>.</li><li><strong>More tilesets:</strong> set <strong>Slots Count (A-E)</strong> to have up to five open. Switch between them with the tabs above the viewer.</li><li><strong>Uneven tilesets:</strong> with <strong>Edit</strong> on, drag the edges of single cells.</li></ul>
+<h3 id="your-own-tilesets"><a href="#your-own-tilesets">Your own tilesets</a></h3>
+<p>Any picture will do. Tell TileSnap how it is divided:</p>
+<div class=table><table><thead><tr><th>Setting</th><th>What it means</th></tr></thead><tbody><tr><td>Columns, Rows</td><td>How many cells there are across and down</td></tr><tr><td>Cell Width, Cell Height</td><td>The size of one cell in pixels</td></tr><tr><td>Offset X, Y</td><td>The margin before the first cell</td></tr><tr><td>Padding X, Y</td><td>The gap between two cells</td></tr><tr><td>Tile Scale</td><td>How large a tile is in your scene</td></tr></tbody></table></div>
+<h2 id="build"><a href="#build">Build</a></h2>
+<h3 id="three-ways-to-work"><a href="#three-ways-to-work">Three ways to work</a></h3>
+<div class=table><table><thead><tr><th>Mode</th><th>What it does</th></tr></thead><tbody><tr><td>Place</td><td>Adds tiles.</td></tr><tr><td>Replace / Paint</td><td>Puts another picture on faces that are there already, on your own meshes, too. <strong>Fit to Plane</strong> stretches the selection over the whole face. <strong>3D Paint</strong> repaints every face that looks the same way.</td></tr><tr><td>Delete</td><td>Takes tiles away.</td></tr></tbody></table></div>
+<p>Faces that a modifier makes, such as the copies of a Mirror, can't be replaced or deleted. The status bar tells you so.</p>
+<h3 id="seven-brushes"><a href="#seven-brushes">Seven brushes</a></h3>
+<div class=table><table><thead><tr><th>Brush</th><th>How it works</th></tr></thead><tbody><tr><td>Single</td><td>One tile for each click. Hold to go on.</td></tr><tr><td>Square, Circle</td><td>Drag open an area.</td></tr><tr><td>Fill</td><td>Fills the empty area round the cursor, up to 200 tiles at once.</td></tr><tr><td>Continue</td><td>Puts another row beside a whole row of tiles.</td></tr><tr><td>Eyedropper</td><td>Click a tile in the scene, and its cell is picked in the viewer.</td></tr><tr><td>Random</td><td>Mixes up to 10 cells. Choose a slot number, then pick a cell in the viewer. They may come from different tilesets.</td></tr></tbody></table></div>
+<h2 id="where-a-tile-lands"><a href="#where-a-tile-lands">Where a tile lands</a></h2>
+<p>A new tile lies on the ground grid, goes on from the edge under your cursor, stands on top of others or goes up as a wall. The preview shows it before you click.</p>
+<div class=table><table><thead><tr><th>Switch</th><th>What it does</th></tr></thead><tbody><tr><td>Lock Rotation</td><td>Tiles keep their direction.</td></tr><tr><td>Lock Horizontal (Floor)</td><td>Only floors.</td></tr><tr><td>Lock Vertical (Wall)</td><td>Only walls.</td></tr><tr><td>Target Only Geometry</td><td>Only on what is there already, not on the ground.</td></tr><tr><td>Prevent Overlap</td><td>No second tile in the same place. You find it under <strong>Edit</strong>, in the <em>Tileset Settings</em>.</td></tr></tbody></table></div>
+<h3 id="turn-and-tilt"><a href="#turn-and-tilt">Turn and tilt</a></h3>
+<div class=table><table><thead><tr><th>Keys</th><th>What turns</th></tr></thead><tbody><tr><td><kbd>Shift</kbd> <kbd>Alt</kbd> <kbd>Wheel</kbd></td><td>The plane you paint on</td></tr><tr><td><kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>Wheel</kbd></td><td>The picture on the tile</td></tr><tr><td><kbd>Shift</kbd> <kbd>Wheel</kbd></td><td>A tile on an edge, for roofs and slopes</td></tr></tbody></table></div>
+<p>You can change these keys in the add-on's preferences under <strong>TileSnap Shortcuts</strong>. How far one step goes is set by <em>Angle Step</em> and <em>Tex Angle Step</em> in the <em>Tileset Settings</em>.</p>
+<h2 id="autotiling"><a href="#autotiling">Autotiling</a></h2>
+<p>Borders draw themselves: ponds, roads, carpets, plateaus.</p>
+<ol><li>In the viewer drag over a block of 3 x 3 cells: four corners, four borders, and the middle.</li><li>Switch on <strong>Autotiling</strong>.</li><li>Paint. Each tile takes the corner, border or middle that suits its neighbors.</li></ol>
+<figure class="loop"><video muted loop playsinline preload=metadata data-loop width="1280" height="780" src="../media/tilesnap-autotile.mp4#t=0.1"></video><figcaption>The stones find their place round the water</figcaption></figure>
+<p>In the 20 tilesets, the two blocks of 3 x 3 at the top left are made for it. Larger blocks work, too: their inner cells repeat.</p>
+<h2 id="the-20-tilesets"><a href="#the-20-tilesets">The 20 tilesets</a></h2>
+<p>Farm, shrine, pirate cove, desert, winter village, neon alley, crypt, graveyard, space station, castle, tavern, candy land and more. Each has a folder of its own.</p>
+<figure class="picture"><img src="../media/tilesnap-tilesets.jpg" alt="" loading="lazy"><figcaption>All of them are 10 cells across and 8 down</figcaption></figure>
+<div class=table><table><thead><tr><th>File</th><th>What it is for</th></tr></thead><tbody><tr><td><code>farm.png</code></td><td>The tileset. Use this one, with cells of 32 pixels.</td></tr><tr><td><code>farm@4x.png</code></td><td>The same at four times the size, with cells of 128 pixels</td></tr><tr><td><code>farm_labeled.png</code></td><td>A map with the column and row of each cell</td></tr><tr><td><code>farm.json</code></td><td>The names of the cells, and which blocks are made for autotiling</td></tr><tr><td><code>farm.tsx</code></td><td>The tileset for the map editor Tiled</td></tr></tbody></table></div>
+<p>Many have a picture that ends in <code>_emit.png</code>, too: windows, lanterns, lava. Connect it to <em>Emission Color</em> in the material, and they glow.</p>
+<h2 id="presets"><a href="#presets">Presets</a></h2>
+<p><strong>Save All Settings</strong> keeps the grid, the cell edges and the slots for next time. Under <strong>Tileset Presets</strong> press <strong>Save As…</strong> to give them a name, and <strong>Load</strong> them in any project. <strong>Reset Settings</strong> brings back how it came.</p>
+<h2 id="into-your-game"><a href="#into-your-game">Into your game</a></h2>
+<ol><li>Select <code>TilesetMesh</code>.</li><li>Use <strong>File &gt; Export &gt; FBX</strong> or <strong>glTF 2.0</strong>.</li><li>In Unity, Godot or Unreal set the texture filter to <em>Point</em> or <em>Nearest</em>. It keeps the pixels sharp.</li></ol>
+<p>Every tileset has one material, and tiles that touch share their corners.</p>
+<h2 id="build-with-an-ai-assistant"><a href="#build-with-an-ai-assistant">Build with an AI assistant</a></h2>
+<p>An extra you can do without. Claude, Cursor or another MCP client sees your tileset, builds on the grid and looks at its own work in renders.</p>
+<ol><li>In the <strong>Tileset</strong> tab, under <strong>AI Bridge (MCP)</strong>, press <strong>Start</strong>.</li><li>You need Python 3.10 or newer. Unpack <code>tilesnap_mcp-0.1.0.zip</code>, open a terminal in that folder and run <code>python -m pip install ./tilesnap_mcp</code>. On macOS and Linux it is <code>python3</code>.</li><li>Put this into your assistant's MCP settings. Instead of <code>PYTHON</code> write the full path to your Python, and on Windows double every backslash.</li></ol>
+<pre><code>{
+  &quot;mcpServers&quot;: {
+    &quot;tilesnap&quot;: {
+      &quot;command&quot;: &quot;PYTHON&quot;,
+      &quot;args&quot;: [&quot;-m&quot;, &quot;tilesnap_mcp&quot;]
+    }
+  }
+}</code></pre>
+<div class=table><table><thead><tr><th>Program</th><th>Where it goes</th></tr></thead><tbody><tr><td>Claude Desktop</td><td><em>Settings &gt; Developer &gt; Edit Config</em>, then start it again</td></tr><tr><td>Claude Code</td><td><code>claude mcp add tilesnap -- PYTHON -m tilesnap_mcp</code></td></tr><tr><td>Cursor</td><td><em>Settings &gt; MCP &gt; Add new global MCP server</em></td></tr><tr><td>LM Studio</td><td><em>Program &gt; Install &gt; Edit mcp.json</em></td></tr></tbody></table></div>
+<p>Then ask for something: <em>Load the farm tileset from my Documents folder and build a small barn with a fenced field next to it.</em></p>
+<aside>The bridge is off until you start it. It listens on your own computer only and runs nothing but TileSnap's building commands. Every change can be undone.</aside>
+<h2 id="updates"><a href="#updates">Updates</a></h2>
+<p>Once a day TileSnap looks whether there is a new version, and shows a line at the top of its panel if there is. It does so only when online access is allowed in Blender. <strong>Check for Updates</strong> in the preferences switches it off. Nothing is installed by itself: get the new zip where you bought it and install it over the old one. Your settings and presets stay.</p>
+<h2 id="if-something-goes-wrong"><a href="#if-something-goes-wrong">If something goes wrong</a></h2>
+<div class=table><table><thead><tr><th>What you see</th><th>Do this</th></tr></thead><tbody><tr><td>No <em>Tileset</em> tab</td><td>Press <kbd>N</kbd> in the 3D Viewport, and look in the preferences whether TileSnap is switched on.</td></tr><tr><td>Gray tiles</td><td>Switch the viewport to <em>Material Preview</em>.</td></tr><tr><td>A tile shows a piece of its neighbor</td><td>Look at <em>Columns</em>, <em>Rows</em>, the cell size, <em>Offset</em> and <em>Padding</em>.</td></tr><tr><td>Clicks do nothing</td><td><strong>Build</strong> must be on, a cell must be picked, and the locks must allow the place under the cursor.</td></tr><tr><td>The AI bridge does not start</td><td>Another program may use its port. Choose another one in the preferences.</td></tr></tbody></table></div>
+<p>Still stuck? Write to us from the page where you bought it, with your Blender version and a picture of the screen.</p>
+<h2 id="licenses"><a href="#licenses">Licenses</a></h2>
+<p>TileSnap is GPL-3.0-or-later. You may use the 20 tilesets in personal and commercial work.</p>
+<footer><a href="../celtrace/">Next: CelTrace</a></footer></main></div>
+<script src="../assets/site.js" data-up="../"></script>
+</body>
+</html>

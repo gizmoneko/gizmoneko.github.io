@@ -26,6 +26,10 @@
   for (const a of all("[data-at]")) a.onclick = e => { if (plain(e) && play(a.dataset.at, parseInt(new URL(a.href).searchParams.get("t")))) e.preventDefault(); };
   for (const a of all('a[href*="youtube.com"]')) { a.target = "_blank"; a.rel = "noopener"; }
 
+  // on a narrow screen the products scroll sideways: start at the one you are reading
+  const tab = document.querySelector(".bar [aria-current]");
+  if (tab) tab.parentElement.scrollLeft = tab.offsetLeft - tab.parentElement.offsetLeft - (tab.parentElement.clientWidth - tab.offsetWidth) / 2;
+
   // the list at the side shows where you are; on a phone it starts closed
   const list = document.querySelector(".toc details");
   if (list) {

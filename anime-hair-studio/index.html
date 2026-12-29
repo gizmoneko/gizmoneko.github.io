@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anime Hair Studio documentation, gizmoNeko</title>
+<meta name="description" content="From a portrait to 3D anime hair you can shape">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the text</a>
+<header class="bar"><a class="home" href="../"><img src="../assets/logo.svg" alt="" width="34" height="34">gizmoNeko <span>docs</span></a>
+<nav aria-label="Products"><a href="../posefill/">PoseFill AI</a><a href="../glyph/">Glyph</a><a href="../anime-hair-studio/" aria-current=page>Anime Hair Studio</a><a href="../tilesnap/">TileSnap</a><a href="../celtrace/">CelTrace</a><a href="../bmixer/">BMixer+</a></nav>
+<div class="find"><input type="search" placeholder="Search" aria-label="Search the documentation" autocomplete="off"><div class="hits" hidden></div></div>
+<a class="shop" href="https://gizmoneko.gumroad.com">Shop</a></header>
+<div class="page anime-hair-studio">
+<nav class="toc" aria-label="On this page"><details open><summary>On this page</summary><ol><li class="l2"><a href="#start-here">Start here</a></li><li class="l3"><a href="#which-zip">Which zip</a></li><li class="l3"><a href="#install">Install</a></li><li class="l2"><a href="#your-first-hairstyle">Your first hairstyle</a></li><li class="l3"><a href="#1-pick-the-head">1. Pick the head</a></li><li class="l3"><a href="#2-choose-the-picture">2. Choose the picture</a></li><li class="l3"><a href="#3-generate">3. Generate</a></li><li class="l2"><a href="#three-views">Three views</a></li><li class="l2"><a href="#shape-the-cut">Shape the cut</a></li><li class="l3"><a href="#back-to-the-original">Back to the original</a></li><li class="l2"><a href="#the-look">The look</a></li><li class="l2"><a href="#rig-and-export">Rig and export</a></li><li class="l2"><a href="#what-your-computer-needs">What your computer needs</a></li><li class="l2"><a href="#if-something-goes-wrong">If something goes wrong</a></li><li class="l2"><a href="#updates">Updates</a></li><li class="l2"><a href="#licenses">Licenses</a></li></ol></details></nav>
+<main id="main"><div class="title"><h1>Anime Hair Studio</h1><p>From a portrait to 3D anime hair you can shape</p><p class="needs">Blender 5.0 to 5.3 · Windows 10/11 or Linux with an NVIDIA RTX 30 series or newer, 8 GB · Mac with Apple Silicon, 16 GB</p></div>
+<h2 id="start-here"><a href="#start-here">Start here</a></h2>
+<p>Give it a picture of a character, and it makes the hair in 3D and fits it to your head. The locks stay separate, so you can shape, shade and rig them. Everything runs on your computer. There is no account and no fee per picture.</p>
+<figure class="film"><video controls preload=metadata width="1440" height="810" poster="../media/anime-tour.jpg" src="../media/anime-tour.mp4"></video><figcaption>From the portrait to the rig, in about a minute</figcaption></figure>
+<h3 id="which-zip"><a href="#which-zip">Which zip</a></h3>
+<p>You need <strong>one</strong>, about 4.7 GB. Don't unpack it.</p>
+<div class=table><table><thead><tr><th>Your computer</th><th>The file</th></tr></thead><tbody><tr><td>Windows 10 or 11</td><td><code>AnimeHairStudio-0.2.1-windows-x64.zip</code></td></tr><tr><td>Linux</td><td><code>AnimeHairStudio-0.2.1-linux-x64.zip</code></td></tr><tr><td>Mac with Apple Silicon</td><td><code>AnimeHairStudio-0.2.1-macos-arm64.zip</code></td></tr></tbody></table></div>
+<p><code>AnimeHairStudio-Examples.zip</code> has 28 styles to practice with. Unpack this one.</p>
+<h3 id="install"><a href="#install">Install</a></h3>
+<ol><li>In Blender open <strong>Edit &gt; Preferences &gt; Add-ons</strong>. In the menu at the top right choose <strong>Install from Disk…</strong> and pick your zip. Blender needs a while to unpack it.</li><li>Switch on <strong>Anime Hair Studio</strong>. Blender lists it with K3D Studios as its maker.</li><li>In the 3D Viewport press <kbd>N</kbd>, open the <strong>Hair</strong> tab and press <strong>Open Hair Studio</strong>. The first time a card for the setup appears. Leave the field for an existing project empty.</li><li>Read both licenses on the card. If you agree, tick both boxes and <em>Allow online access in Blender</em>, then press <strong>Install local AI</strong>.</li><li>Keep Blender open. The card shows the step it is at. When it is done, the <strong>Create</strong> tab opens.</li></ol>
+<p>The setup downloads another 7 to 9 GB on Windows and Linux, 3.5 to 4.5 GB on a Mac. Have 40 GB free. After that, the hair is made without the internet.</p>
+<aside>For another drive set <em>AI runtime folder</em> in the add-on's preferences <strong>before</strong> you install. Take a short path, such as <code>D:\HairAI</code>.</aside>
+<figure class="tube"><a href="https://www.youtube.com/watch?v=Y6OCp_L0qcw" data-tube="Y6OCp_L0qcw"><img src="https://i.ytimg.com/vi/Y6OCp_L0qcw/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i></i></a><figcaption>The whole way, step by step. Made with the first version: install as it is written here<span>3:35</span></figcaption></figure>
+<h2 id="your-first-hairstyle"><a href="#your-first-hairstyle">Your first hairstyle</a></h2>
+<h3 id="1-pick-the-head"><a href="#1-pick-the-head">1. Pick the head</a></h3>
+<p>Work with a copy of your character, without hair.</p>
+<div class=table><table><thead><tr><th>What you have</th><th>What to do</th></tr></thead><tbody><tr><td>A VRM avatar</td><td>Press <strong>Import VRM</strong> and select its face.</td></tr><tr><td>A separate head</td><td>Select it in <em>Object Mode</em> and press <strong>Use Mesh</strong>.</td></tr><tr><td>Head and body in one piece</td><td>Press <strong>Pick Vertices</strong>, turn on X-Ray with <kbd>Alt</kbd> <kbd>Z</kbd>, select the whole head from chin to crown, the back, too, and press <strong>Use Vertices</strong>.</td></tr></tbody></table></div>
+<figure class="loop"><video muted loop playsinline preload=metadata data-loop width="1200" height="720" src="../media/anime-head.mp4#t=0.1"></video><figcaption>Head and body in one: only mark the head</figcaption></figure>
+<p>Any head can be fitted. To export a VRM you need a VRM avatar.</p>
+<h3 id="2-choose-the-picture"><a href="#2-choose-the-picture">2. Choose the picture</a></h3>
+<p>Under <strong>Create &gt; Single photo</strong> take a portrait of one character with the whole hairstyle in it. A plain background and a view from the front or slightly from the side work best.</p>
+<h3 id="3-generate"><a href="#3-generate">3. Generate</a></h3>
+<ol><li>Set <em>Variations</em> to 1 for the start. Up to four are possible.</li><li>Press <strong>Generate &amp; Fit</strong>. The first time takes longer, because the models are loaded.</li><li>Look at the back and the sides. Another <em>Seed</em> gives another reading of the same picture.</li></ol>
+<p>Choose the result you like before you shape it: switching to another one clears the changes to single locks.</p>
+<h2 id="three-views"><a href="#three-views">Three views</a></h2>
+<p>If you have a turnaround, use <strong>Multi-reference</strong>: a front view, and a side view with the nose to the right, a back view, or both. Cut each view into a file of its own. The character, the length and the size should be the same in all of them.</p>
+<figure class="loop"><video muted loop playsinline preload=metadata data-loop width="1200" height="720" src="../media/anime-views.mp4#t=0.1"></video><figcaption>Front, side and back lead to one result</figcaption></figure>
+<p>The other views guide the outline. Small things, such as ties, ornaments and the exact place of a lock, can still differ.</p>
+<h2 id="shape-the-cut"><a href="#shape-the-cut">Shape the cut</a></h2>
+<p>Under <strong>Shape</strong> you choose what you are working on:</p>
+<div class=table><table><thead><tr><th></th><th>What it does</th></tr></thead><tbody><tr><td>All</td><td>Length, width, thickness, tips and the fit of the whole cut</td></tr><tr><td>Region</td><td>Front, back, crown, left or right. A region can also be generated again.</td></tr><tr><td>Lock</td><td>Click one lock in the viewport.</td></tr><tr><td>Brush</td><td><strong>Grab</strong>, <strong>Comb</strong>, <strong>Lift</strong>, <strong>Push</strong>, <strong>Cut</strong> and <strong>Lengthen</strong>. Drag over the hair. <kbd>Shift</kbd> and the wheel change the size, <kbd>Esc</kbd> cancels a stroke.</td></tr></tbody></table></div>
+<figure class="loop"><video muted loop playsinline preload=metadata data-loop width="1200" height="720" src="../media/anime-shape.mp4#t=0.1"></video><figcaption>The whole cut, by slider</figcaption></figure>
+<p><kbd>Ctrl</kbd> and a click on a slider set it back.</p>
+<ul><li><strong>The hair floats:</strong> raise <em>Root fit</em>.</li><li><strong>The scalp shows through:</strong> give it some <em>Clearance</em>, or more <em>Volume</em>.</li><li><strong>Locks run into each other:</strong> press <strong>Auto Polish</strong>. <strong>Clear polish</strong> takes it off again and leaves your own work alone.</li><li><strong>A bun, a braid or a ponytail:</strong> you find them under <strong>Region &gt; Back &gt; Tie</strong>.</li></ul>
+<h3 id="back-to-the-original"><a href="#back-to-the-original">Back to the original</a></h3>
+<p>The button at the bottom of the panel switches between <strong>Edited</strong>, your version, and <strong>Raw</strong>, what was generated. While it says <em>Raw</em>, <strong>Export &gt; Save original files</strong> keeps a copy of the original.</p>
+<h2 id="the-look"><a href="#the-look">The look</a></h2>
+<p>Switch the viewport to <em>Material Preview</em>. Choose <strong>Anime Cel</strong>, <strong>Ink</strong> or <strong>Silk</strong> to start from, then:</p>
+<ul><li><strong>Color:</strong> the color at the roots and at the tips.</li><li><strong>Lines:</strong> the drawn strokes.</li><li><strong>Light:</strong> shadow and shine. Try <em>Shadow softness</em> at 0.50 and <em>Layer shadow</em> at 0.30.</li><li><strong>Unified:</strong> the light runs on over neighboring locks instead of breaking at every edge. The mesh is not touched, and each row has its own switch.</li></ul>
+<figure class="loop"><video muted loop playsinline preload=metadata data-loop width="1200" height="720" src="../media/anime-shading.mp4#t=0.1"></video><figcaption>The same mesh, without and with Unified</figcaption></figure>
+<p><strong>Reference shine</strong>, under <em>Light</em>, puts the highlights where they are in your picture. <em>Join highlights</em> goes from single strokes at 0 to one band at 1. <em>Band position</em> moves it up or down.</p>
+<p>Work with <strong>Live 1K</strong>. When you like it, choose 1K, 2K or 4K and press <strong>Apply look</strong>. <strong>Revert</strong> throws the draft away.</p>
+<h2 id="rig-and-export"><a href="#rig-and-export">Rig and export</a></h2>
+<ol><li>Open <strong>Export</strong> and set <em>Simplify</em>. Look at the number of triangles and at the outline.</li><li>Press <strong>Preview motion</strong>. Under <strong>Motion</strong>, beside it, set stiffness, drag, gravity and collision until the hair swings as you like it. Wind is only for the preview.</li><li>Press <strong>Rig &amp; Export</strong>. It works on a copy, in the background. <strong>Open export folder</strong> takes you there.</li></ol>
+<figure class="loop"><video muted loop playsinline preload=metadata data-loop width="1200" height="720" src="../media/anime-motion.mp4#t=0.1"></video><figcaption>The roots stay, the ends follow</figcaption></figure>
+<div class=table><table><thead><tr><th>File</th><th>What it is</th></tr></thead><tbody><tr><td><code>Avatar.vrm</code>, <code>Avatar.blend</code></td><td>The character with hair, rig and spring bones</td></tr><tr><td><code>Hair_LOD0</code> to <code>Hair_LOD2</code></td><td>The hair in three levels of detail, as GLB and FBX</td></tr><tr><td><code>Hair_BaseColor.png</code>, <code>Hair_Normal.png</code>, <code>Hair_Roughness.png</code></td><td>The textures. Keep them beside the FBX.</td></tr></tbody></table></div>
+<p>In a game engine you set up the shader, the physics and the levels of detail yourself. Highlights, lines and colors are in the textures. The soft light of <em>Unified</em> and the fading with distance need a shader that does the same.</p>
+<aside>Results and exports are in Blender's user folder. Copy what matters to your project before you take the add-on off or change to another Blender version.</aside>
+<h2 id="what-your-computer-needs"><a href="#what-your-computer-needs">What your computer needs</a></h2>
+<div class=table><table><thead><tr><th></th><th>At least</th><th>Better</th></tr></thead><tbody><tr><td>Graphics card (Windows, Linux)</td><td>NVIDIA RTX 30 series, 8 GB</td><td>12 GB or more</td></tr><tr><td>Memory (Windows, Linux)</td><td>16 GB</td><td>32 GB</td></tr><tr><td>Mac with Apple Silicon</td><td>16 GB of memory</td><td>24 GB</td></tr><tr><td>Disk</td><td>40 GB free</td><td></td></tr></tbody></table></div>
+<p>On Windows you also need the <em>Microsoft Visual C++ 2015–2022 Redistributable (x64)</em>, on Windows and Linux a driver for CUDA 12.8. It does not run on AMD or Intel graphics, on Intel Macs, or on the processor alone.</p>
+<h2 id="if-something-goes-wrong"><a href="#if-something-goes-wrong">If something goes wrong</a></h2>
+<div class=table><table><thead><tr><th>What you see</th><th>Do this</th></tr></thead><tbody><tr><td>The setup stops</td><td>Look at the free space and the connection. <strong>Open setup log</strong> shows which step it was. Then press <strong>Retry installation</strong>.</td></tr><tr><td><em>VRM</em> is missing</td><td>Switch on <strong>VRM format</strong> in Preferences &gt; Add-ons.</td></tr><tr><td>Not enough memory</td><td>Close other programs that use the graphics card. Take one portrait, one variation and 1K textures.</td></tr><tr><td>The hair is missing or turned</td><td>Look at the head you picked. Under <strong>Create &gt; Fit</strong> you can set which way it faces. Switch to <strong>Raw</strong> to see the original.</td></tr><tr><td>The outline is odd</td><td>Take a portrait where nothing covers the hair, and try other seeds. For knots and braids add a back view.</td></tr><tr><td>The look of an old scene does not improve</td><td>Fit the hair once more. New fits give wide locks more room in the texture.</td></tr></tbody></table></div>
+<p>To take the AI off again, use <strong>Remove local AI</strong> in the preferences. Your results stay.</p>
+<p>Still stuck? Write to us from the page where you bought it, with your system, graphics card, Blender version and the message. Take private paths and pictures out first.</p>
+<h2 id="updates"><a href="#updates">Updates</a></h2>
+<p>Once a day the add-on looks whether there is a new version, if online access is allowed. Nothing is installed by itself. Get the new zip where you bought it, save your work, press <strong>Stop AI</strong>, install the zip over the old version and start Blender again.</p>
+<h2 id="licenses"><a href="#licenses">Licenses</a></h2>
+<p>Anime Hair Studio is GPL-3.0-or-later. The models SAM 3 and DINOv3 come with licenses of their own, which you read and accept during the setup. See that you may use your pictures and characters before you share the result. The character in the films is not included.</p>
+<footer><a href="../tilesnap/">Next: TileSnap</a></footer></main></div>
+<script src="../assets/site.js" data-up="../"></script>
+</body>
+</html>
