@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BArray documentation, gizmoNeko</title>
+<meta name="description" content="Draw a line, and your objects follow it">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the text</a>
+<header class="bar"><a class="home" href="../"><img src="../assets/logo.svg" alt="" width="34" height="34">gizmoNeko <span>docs</span></a>
+<nav aria-label="Products"><a href="../posefill/">PoseFill AI</a><a href="../glyph/">Glyph</a><a href="../anime-hair-studio/">Anime Hair Studio</a><a href="../tilesnap/">TileSnap</a><a href="../celtrace/">CelTrace</a><a href="../bmixer/">BMixer+</a><a href="../barray/" aria-current=page>BArray</a><a href="../bref/">BRef</a><a href="../world-generator/">World Generator</a></nav>
+<div class="find"><input type="search" placeholder="Search" aria-label="Search the documentation" autocomplete="off"><div class="hits" hidden></div></div>
+<a class="shop" href="https://gizmoneko.gumroad.com">Shop</a></header>
+<div class="page barray">
+<nav class="toc" aria-label="On this page"><details open><summary>On this page</summary><ol><li class="l2"><a href="#start-here">Start here</a></li><li class="l3"><a href="#install">Install</a></li><li class="l2"><a href="#your-first-array">Your first array</a></li><li class="l2"><a href="#ways-to-draw">Ways to draw</a></li><li class="l3"><a href="#in-the-air">In the air</a></li><li class="l3"><a href="#both-sides-at-once">Both sides at once</a></li><li class="l3"><a href="#before-you-draw">Before you draw</a></li><li class="l2"><a href="#edit-an-array">Edit an array</a></li><li class="l3"><a href="#spacing">Spacing</a></li><li class="l3"><a href="#turn-lift-grow">Turn, lift, grow</a></li><li class="l3"><a href="#several-objects">Several objects</a></li><li class="l3"><a href="#a-bit-of-chance">A bit of chance</a></li><li class="l2"><a href="#fit-it-to-the-surface">Fit it to the surface</a></li><li class="l3"><a href="#a-pipe-along-the-line">A pipe along the line</a></li><li class="l2"><a href="#finalize">Finalize</a></li><li class="l3"><a href="#physics">Physics</a></li><li class="l3"><a href="#many-arrays">Many arrays</a></li><li class="l2"><a href="#if-something-goes-wrong">If something goes wrong</a></li><li class="l2"><a href="#more-help">More help</a></li><li class="l3"><a href="#updates">Updates</a></li><li class="l3"><a href="#license">License</a></li></ol></details></nav>
+<main id="main"><div class="title"><h1>BArray</h1><p>Draw a line, and your objects follow it</p><p class="needs">Blender 4.0 to 4.5</p></div>
+<h2 id="start-here"><a href="#start-here">Start here</a></h2>
+<p>Draw on your model, and BArray places your objects along the stroke. The array stays editable: spacing, size, order and shape can change at any time, until you turn it into a mesh.</p>
+<figure class="tube"><a href="https://www.youtube.com/watch?v=THllmx4Dv7M" data-tube="THllmx4Dv7M"><img src="https://i.ytimg.com/vi/THllmx4Dv7M/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i></i></a><figcaption><p>What BArray can do</p><span>2:42</span></figcaption></figure>
+<h3 id="install"><a href="#install">Install</a></h3>
+<ol><li>In Blender open <strong>Edit &gt; Preferences &gt; Add-ons</strong>. In the menu at the top right choose <strong>Install from Disk…</strong> and pick <code>BArray[1.0.1].zip</code>. Don't unpack it. It is the newer one of the two zips, and you need only this one.</li><li>See that <strong>BArray</strong> is switched on.</li><li>In the 3D Viewport select a mesh, press <kbd>N</kbd> and open the <strong>B-Series</strong> tab.</li></ol>
+<aside>The panel shows only while a mesh is selected. Without one the tab may be missing.</aside>
+<h2 id="your-first-array"><a href="#your-first-array">Your first array</a></h2>
+<ol><li>Have two objects in the scene: a model to draw on, and something small to repeat.</li><li>Select the model you want to draw on.</li><li>In <strong>Create</strong> press <strong>+</strong>, click the new line and choose the small object below it.</li><li>Press <strong>Drag Draw</strong> and draw over the model. Each stroke joins the same array.</li><li>Press <kbd>Esc</kbd> or the right mouse button when you are done.</li></ol>
+<figure class="loop"><video muted loop playsinline preload=metadata data-loop width="1079" height="690" src="../media/barray-drag.mp4#t=0.1"></video><figcaption><p>Draw first, then set the spacing in <strong>Edit</strong></p></figcaption></figure>
+<p>You work from left to right: <strong>Create</strong> makes an array, <strong>Edit</strong> changes it, <strong>Finalize</strong> turns it into a mesh.</p>
+<aside>Don't press <kbd>Ctrl</kbd> <kbd>Z</kbd> after drawing. It can crash Blender. To remove an array, press the <strong>X</strong> beside its name in <strong>Edit</strong>.</aside>
+<h2 id="ways-to-draw"><a href="#ways-to-draw">Ways to draw</a></h2>
+<div class=table><table><thead><tr><th>Tool</th><th>How it works</th></tr></thead><tbody><tr><td>Drag Draw</td><td>Hold the button and draw.</td></tr><tr><td>Linear Draw</td><td>Click from point to point. <kbd>Esc</kbd> or a right click finishes the line.</td></tr><tr><td>Wrapper</td><td>Draw a rough loop, and it becomes a clean ring round the surface. The button beside it switches to the <em>Advanced Wrapper</em>, which is slower but better on complex or low-poly models.</td></tr><tr><td>Circle</td><td>Press in the middle and drag outwards.</td></tr><tr><td>Curve</td><td>Shape a curve with Blender's own tools, then press <strong>Apply Curve Shape</strong>.</td></tr></tbody></table></div>
+<figure class="loop"><video muted loop playsinline preload=metadata data-loop width="1079" height="690" src="../media/barray-circle.mp4#t=0.1"></video><figcaption><p>Rings on a round surface</p></figcaption></figure>
+<h3 id="in-the-air"><a href="#in-the-air">In the air</a></h3>
+<p>Turn off <strong>Draw only to Surfaces</strong> to draw beside the model as well. <em>Curve</em> works only then. If you have a curve already, choose it under the drawing buttons and press <strong>Apply Selected Curve</strong>.</p>
+<h3 id="both-sides-at-once"><a href="#both-sides-at-once">Both sides at once</a></h3>
+<p>Turn on <strong>Use Mirror</strong> and choose X, Y or Z. BArray mirrors at the origin of the model you draw on. An array that is there already can be mirrored under <strong>Edit &gt; Mirror</strong>. <strong>Apply Mirrors as New Collections</strong> makes both sides independent.</p>
+<figure class="loop"><video muted loop playsinline preload=metadata data-loop width="999" height="562" src="../media/barray-mirror.mp4#t=0.1"></video><figcaption><p>On the surface, in the air, and mirrored</p></figcaption></figure>
+<h3 id="before-you-draw"><a href="#before-you-draw">Before you draw</a></h3>
+<div class=table><table><thead><tr><th>Setting</th><th>What it does</th></tr></thead><tbody><tr><td>Forward Axis</td><td>The side of your object that points along the line. Change it if everything stands sideways.</td></tr><tr><td>Protect Scale</td><td>Keeps the size of your object. It is on at first. Turn it off to use <em>Scale</em>.</td></tr><tr><td>Include Modifiers</td><td>Copies the modifiers of the object, for example its Bevel. It stands under the object in the list.</td></tr><tr><td>Include Children</td><td>Copies what is parented to the object, for example the light in a lamp.</td></tr><tr><td>Line Corrector</td><td>Smooths a shaky hand. <em>Weight</em> says how much.</td></tr><tr><td>Prevent Overlap</td><td>Breaks the stroke where another array stands.</td></tr></tbody></table></div>
+<h2 id="edit-an-array"><a href="#edit-an-array">Edit an array</a></h2>
+<p>Select the model you drew on, open <strong>Edit</strong> and tick the array. The eye hides it, the <strong>X</strong> deletes it.</p>
+<p><strong>Flip Horizontally</strong> turns the direction of the line round, <strong>Flip Vertically</strong> turns the objects over.</p>
+<h3 id="spacing"><a href="#spacing">Spacing</a></h3>
+<div class=table><table><thead><tr><th>Mode</th><th>What it does</th></tr></thead><tbody><tr><td>Default</td><td>The same distance from middle to middle.</td></tr><tr><td>Difference</td><td>The same gap between objects, whatever their size. At 0 they touch.</td></tr><tr><td>Equidistant</td><td>Spreads them evenly round a closed ring.</td></tr><tr><td>Incremental</td><td>The distance grows along the line. This one is still in development.</td></tr></tbody></table></div>
+<h3 id="turn-lift-grow"><a href="#turn-lift-grow">Turn, lift, grow</a></h3>
+<ul><li><strong>Distance Offset</strong> lifts the objects off the surface or sinks them in.</li><li><strong>Rotation Offset</strong> turns each one where it stands.</li><li><strong>Rotate to Target</strong> makes all of them look at one object.</li><li><strong>Set Separately by Object</strong> or <strong>by Column</strong> gives each its own values.</li><li><strong>Incremental Transforms</strong> adds a little rotation or size with every step.</li><li><strong>Columns</strong> makes rows beside the line, and a grid out of one stroke.</li></ul>
+<figure class="loop"><video muted loop playsinline preload=metadata data-loop width="1080" height="714" src="../media/barray-columns.mp4#t=0.1"></video><figcaption><p>Three columns, each with its own size</p></figcaption></figure>
+<figure class="loop"><video muted loop playsinline preload=metadata data-loop width="999" height="562" src="../media/barray-tune.mp4#t=0.1"></video><figcaption><p>One grid: larger, steeper, more random</p></figcaption></figure>
+<h3 id="several-objects"><a href="#several-objects">Several objects</a></h3>
+<p>Put more than one object into the list, then choose under <strong>Distribute</strong> how they take turns:</p>
+<div class=table><table><thead><tr><th>Mode</th><th>Example</th></tr></thead><tbody><tr><td>Pattern</td><td>2 cubes, 1 ball, 2 cubes, 1 ball …</td></tr><tr><td>Ratio</td><td>The first 75 % cubes, the rest cones</td></tr><tr><td>Random</td><td>By chance. An object with <em>Weight</em> 5 comes five times as often as one with 1.</td></tr></tbody></table></div>
+<figure class="loop"><video muted loop playsinline preload=metadata data-loop width="1081" height="730" src="../media/barray-pattern.mp4#t=0.1"></video><figcaption><p>The same ring in all three modes</p></figcaption></figure>
+<h3 id="a-bit-of-chance"><a href="#a-bit-of-chance">A bit of chance</a></h3>
+<p><strong>Randomize</strong> varies spacing, distance, rotation and size. <strong>Random Seed</strong> gives another version, and the same number always gives the same one back. With <strong>Advanced Randomization</strong> you set the smallest and the largest value yourself. The values under <em>Transform</em> no longer count then.</p>
+<h2 id="fit-it-to-the-surface"><a href="#fit-it-to-the-surface">Fit it to the surface</a></h2>
+<p>All of this stands under <strong>Edit &gt; Deform</strong>.</p>
+<div class=table><table><thead><tr><th>Tool</th><th>Good for</th></tr></thead><tbody><tr><td>Shrinkwrap</td><td>Closes the gap between object and surface.</td></tr><tr><td>Smart Deform</td><td>Bends plates, scales and panels along the surface. Start with <em>Subdivisions</em> at 1 or 2, and set the height with <em>Offset</em>.</td></tr><tr><td>Lattice Deform</td><td>Soft things that press against the surface, like cushions.</td></tr></tbody></table></div>
+<p><em>Smart Deform</em> and <em>Lattice Deform</em> can't be on together. If objects twist with <em>Smart Deform</em>, turn off <strong>Align to Stroke Direction</strong> under <em>Transform</em>.</p>
+<figure class="loop"><video muted loop playsinline preload=metadata data-loop width="999" height="562" src="../media/barray-bend.mp4#t=0.1"></video><figcaption><p>Smart Deform, then Lattice Deform</p></figcaption></figure>
+<h3 id="a-pipe-along-the-line"><a href="#a-pipe-along-the-line">A pipe along the line</a></h3>
+<p><strong>Create Path Curve</strong> lays a curve under your objects: a pipe, a rope, a cable. Its thickness is <em>Depth</em> under <strong>Bevel</strong>. The section can be round, another curve, or a profile you draw. If it has kinks, turn on <strong>Line Corrector</strong>.</p>
+<figure class="loop"><video muted loop playsinline preload=metadata data-loop width="1080" height="748" src="../media/barray-path.mp4#t=0.1"></video><figcaption><p>A curve that follows the array, with its own shape and color</p></figcaption></figure>
+<h2 id="finalize"><a href="#finalize">Finalize</a></h2>
+<p>The array can't be edited any more after most of these. Save a copy of your file first.</p>
+<div class=table><table><thead><tr><th>Button</th><th>What you get</th></tr></thead><tbody><tr><td>Parent to Target</td><td>The array follows the model. You can still edit it.</td></tr><tr><td>Cull Inside Faces</td><td>Deletes the faces hidden in the model.</td></tr><tr><td>Union, Subtract</td><td>Merges the objects with the model, or cuts their shape out of it.</td></tr><tr><td>Join Arrays</td><td>One mesh from all objects.</td></tr><tr><td>Join and Remesh</td><td>One closed mesh, for sculpting or 3D printing. It makes a copy unless you untick that.</td></tr><tr><td>Apply Lattice</td><td>Keeps the shape and removes the lattices. Needed before <em>Union</em>, <em>Subtract</em> and <em>Join</em>.</td></tr></tbody></table></div>
+<figure class="loop"><video muted loop playsinline preload=metadata data-loop width="999" height="562" src="../media/barray-cut.mp4#t=0.1"></video><figcaption><p>From loose tiles to a cut in the model</p></figcaption></figure>
+<h3 id="physics"><a href="#physics">Physics</a></h3>
+<p><strong>Apply Physics Wrap</strong> lets the objects fall until they rest on the model. For a chain or a string of beads turn on <strong>Link for Physics Chain</strong> first. <kbd>Esc</kbd> stops it. <em>Smart Deform</em> and <em>Lattice Deform</em> have to be off.</p>
+<figure class="loop"><video muted loop playsinline preload=metadata data-loop width="1079" height="694" src="../media/barray-physics.mp4#t=0.1"></video><figcaption><p>Rings that hold together as a chain</p></figcaption></figure>
+<h3 id="many-arrays"><a href="#many-arrays">Many arrays</a></h3>
+<p>Under <strong>Global Actions</strong> open <strong>Merge / Duplicate</strong>, tick the arrays and press <strong>Merge Selected</strong> or <strong>Duplicate Selected</strong>. <strong>Clear All BArray Data</strong> deletes every array of the selected model.</p>
+<h2 id="if-something-goes-wrong"><a href="#if-something-goes-wrong">If something goes wrong</a></h2>
+<div class=table><table><thead><tr><th>What you see</th><th>Do this</th></tr></thead><tbody><tr><td>No <em>BArray</em> panel</td><td>Select a mesh, press <kbd>N</kbd> and open <strong>B-Series</strong>.</td></tr><tr><td>The drawing buttons are grey</td><td>Choose an object in the first line of the list.</td></tr><tr><td><em>Edit</em> is empty</td><td>Select the model you drew on, not one of the copies.</td></tr><tr><td>Objects point the wrong way</td><td>Change <strong>Forward Axis</strong>.</td></tr><tr><td><em>Scale</em> can't be changed</td><td>Turn off <strong>Protect Scale</strong>.</td></tr><tr><td>Bevel or other modifiers are missing</td><td>Turn on <strong>Include Modifiers</strong> for that object.</td></tr><tr><td><em>Union</em> or <em>Subtract</em> fails</td><td>Close holes in both meshes first. Boolean needs closed shapes.</td></tr><tr><td>It gets slow</td><td>Lower <em>Subdivisions</em> or the resolution of the lattice, or use fewer objects.</td></tr></tbody></table></div>
+<p>Still stuck? Write to us from the page where you bought it, with your Blender version and the text of the message.</p>
+<h2 id="more-help"><a href="#more-help">More help</a></h2>
+<p>The <strong>?</strong> at the bottom of the panel opens a PDF that goes through the settings one by one. The zip also holds 28 short films, in the folder <code>documentation</code>.</p>
+<h3 id="updates"><a href="#updates">Updates</a></h3>
+<p>BArray looks for a new version once a day when Blender starts. To stop that, open BArray in the add-on preferences and untick <strong>Auto-check for updates on startup</strong>.</p>
+<h3 id="license"><a href="#license">License</a></h3>
+<p>BArray is GPL-3.0-or-later. The license is in the zip.</p>
+<footer><a href="../bref/">Next: BRef</a></footer></main></div>
+<script src="../assets/site.js" data-up="../"></script>
+</body>
+</html>

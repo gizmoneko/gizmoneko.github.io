@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minecraft World Generator documentation, gizmoNeko</title>
+<meta name="description" content="Block worlds you can change at any time">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the text</a>
+<header class="bar"><a class="home" href="../"><img src="../assets/logo.svg" alt="" width="34" height="34">gizmoNeko <span>docs</span></a>
+<nav aria-label="Products"><a href="../posefill/">PoseFill AI</a><a href="../glyph/">Glyph</a><a href="../anime-hair-studio/">Anime Hair Studio</a><a href="../tilesnap/">TileSnap</a><a href="../celtrace/">CelTrace</a><a href="../bmixer/">BMixer+</a><a href="../barray/">BArray</a><a href="../bref/">BRef</a><a href="../world-generator/" aria-current=page>World Generator</a></nav>
+<div class="find"><input type="search" placeholder="Search" aria-label="Search the documentation" autocomplete="off"><div class="hits" hidden></div></div>
+<a class="shop" href="https://gizmoneko.gumroad.com">Shop</a></header>
+<div class="page world-generator">
+<nav class="toc" aria-label="On this page"><details open><summary>On this page</summary><ol><li class="l2"><a href="#start-here">Start here</a></li><li class="l3"><a href="#install">Install</a></li><li class="l2"><a href="#your-first-world">Your first world</a></li><li class="l3"><a href="#for-eevee">For Eevee</a></li><li class="l2"><a href="#two-builders">Two builders</a></li><li class="l2"><a href="#the-land">The land</a></li><li class="l3"><a href="#hills-and-valleys">Hills and valleys</a></li><li class="l3"><a href="#trees-water-sand">Trees, water, sand</a></li><li class="l2"><a href="#your-own-blocks">Your own blocks</a></li><li class="l2"><a href="#caves">Caves</a></li><li class="l2"><a href="#turn-it-into-a-mesh">Turn it into a mesh</a></li><li class="l2"><a href="#if-something-goes-wrong">If something goes wrong</a></li><li class="l2"><a href="#good-to-know">Good to know</a></li></ol></details></nav>
+<main id="main"><div class="title"><h1>Minecraft World Generator</h1><p>Block worlds you can change at any time</p><p class="needs">Blender 4.0 or newer · Cycles and Eevee</p></div>
+<h2 id="start-here"><a href="#start-here">Start here</a></h2>
+<p>One object holds a whole world: hills, water, trees, sand, clouds, or the caves below. Every setting is a slider, and the world follows at once. In Blender the add-on is called <strong>Voxel Builder</strong>.</p>
+<figure class="tube"><a href="https://www.youtube.com/watch?v=-iJ0aN1bfS8" data-tube="-iJ0aN1bfS8"><img src="https://i.ytimg.com/vi/-iJ0aN1bfS8/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i></i></a><figcaption><p>The world generator at work</p><span>4:09</span></figcaption></figure>
+<h3 id="install"><a href="#install">Install</a></h3>
+<ol><li>In Blender open <strong>Edit &gt; Preferences &gt; Add-ons</strong>. In the menu at the top right choose <strong>Install from Disk…</strong> and pick <code>VoxelBuilder.zip</code>. Don't unpack it.</li><li>See that <strong>Voxel Builder</strong> is switched on.</li></ol>
+<h2 id="your-first-world"><a href="#your-first-world">Your first world</a></h2>
+<ol><li>Start a new file and delete the cube.</li><li>In the 3D Viewport press <kbd>N</kbd> and open the <strong>Voxel Builder</strong> tab.</li><li>Leave <em>Render Engine</em> on <strong>Cycles</strong> and press <strong>Launch</strong>. It takes a moment.</li><li>Click the world, then open the <strong>Modifiers</strong> tab (the wrench) in the Properties editor. All settings are there, under <em>Voxel Builder</em>.</li><li>Press <kbd>Z</kbd> and choose <em>Rendered</em> to see it with light and sky.</li></ol>
+<figure class="loop"><video muted loop playsinline preload=metadata data-loop width="960" height="464" src="../media/voxel-land.mp4#t=0.1"></video><figcaption><p>Another biome, a larger map, more water</p></figcaption></figure>
+<aside><em>Launch</em> replaces the World of your scene with a sky of its own and adds a sun. So begin in a new file and bring your own things in afterwards.</aside>
+<aside>Raise <strong>Map Size</strong> in small steps. It is 50 at first. At values like 500 Blender can run out of memory and close.</aside>
+<p><strong>Launch</strong> is grey once a world is in the file. The blocks it is built from lie in the collection <em>Assets</em>, which is hidden. Leave them there.</p>
+<h3 id="for-eevee"><a href="#for-eevee">For Eevee</a></h3>
+<p>Launch with <em>Cycles</em>, then choose Eevee in the <strong>Render</strong> tab of the Properties editor. In Blender 5 the add-on shows an error if you launch with <em>Eevee</em>. The world is there all the same.</p>
+<h2 id="two-builders"><a href="#two-builders">Two builders</a></h2>
+<p><strong>Select the Builder</strong> at the top of the modifier decides what you make:</p>
+<div class=table><table><thead><tr><th>Builder</th><th>What you get</th></tr></thead><tbody><tr><td>Biome Builder</td><td>A piece of land with everything on it</td></tr><tr><td>Cave Builder</td><td>Tunnels with ore in the walls</td></tr></tbody></table></div>
+<h2 id="the-land"><a href="#the-land">The land</a></h2>
+<p>Everything here is under <strong>Biome Builder</strong>.</p>
+<div class=table><table><thead><tr><th>Setting</th><th>What it does</th></tr></thead><tbody><tr><td>Flat World</td><td>No hills.</td></tr><tr><td>Clouds, Lakes, Terrain, Trees</td><td>Switch each of them on and off. <em>Terrain</em> is the grass and the flowers.</td></tr><tr><td>Interior Culling</td><td>Leaves out the faces nobody sees. Keep it on, it makes the world much lighter.</td></tr><tr><td>Map Size</td><td>How large the piece of land is.</td></tr><tr><td>Water Level</td><td>How high the water stands. −4 fits most worlds.</td></tr><tr><td>Fog, Fog Density</td><td>Mist over the land.</td></tr></tbody></table></div>
+<h3 id="hills-and-valleys"><a href="#hills-and-valleys">Hills and valleys</a></h3>
+<p>Under <strong>Biome Settings</strong> choose the <strong>Biome Type</strong>: <em>Mountains</em>, <em>Valleys</em> or <em>Meadow</em>. Further down each of them has settings of its own, such as height, scale and distortion.</p>
+<ul><li><strong>Biome Seed</strong> gives another world. The same number always gives the same one back.</li><li><strong>Scroll X</strong> and <strong>Scroll Y</strong> move the window over the land, so that you can look for a nice place.</li></ul>
+<figure class="picture"><img src="../media/voxel-biomes.jpg" alt="" loading="lazy"><figcaption><p>Four worlds from the same object</p></figcaption></figure>
+<h3 id="trees-water-sand"><a href="#trees-water-sand">Trees, water, sand</a></h3>
+<div class=table><table><thead><tr><th>Where</th><th>What you can change</th></tr></thead><tbody><tr><td>Tree Settings</td><td>How many trees, how high, how thick the leaves. <em>Tree Spawn Threshold</em> says how high up the hill they grow. <strong>No Leaves</strong> leaves the bare trunks.</td></tr><tr><td>Lake Settings</td><td>Size and depth of the lakes. <strong>Lava Lakes</strong> fills them with lava.</td></tr><tr><td>Sand Settings</td><td>How far the beach goes, and how many plants grow on it.</td></tr><tr><td>Cloud Settings</td><td>Height, number and shape of the clouds.</td></tr><tr><td>Floor Settings</td><td>The layers of the ground, from grass down to bedrock.</td></tr></tbody></table></div>
+<figure class="picture"><img src="../media/voxel-pond.jpg" alt="" loading="lazy"><figcaption><p>Sugar cane, flowers and trees close to the ground</p></figcaption></figure>
+<p><strong>Ocean Modifier</strong> and <strong>Volumetric Clouds</strong> are for Cycles only. <em>Volumetric Clouds</em> and <em>Fog</em> don't work together: use one of them.</p>
+<h2 id="your-own-blocks"><a href="#your-own-blocks">Your own blocks</a></h2>
+<p>Almost everything can be another object:</p>
+<ul><li><strong>Ground:</strong> <em>Floor 1</em> to <em>Floor 4</em> under <strong>Floor Settings</strong>. Each has to be a cube of exactly one block, with its scale applied.</li><li><strong>Plants:</strong> <em>Terrain 1</em> to <em>Terrain 5</em> under <strong>Terrain Settings</strong>. If one stands too high or too low, use its <em>Z Offset</em>. For more than five, put them into a collection and turn on <strong>Use Collection</strong>.</li><li><strong>Trees:</strong> <em>Tree Log Object</em> and <em>Leaf Object</em>, or only their materials.</li><li><strong>Clouds and plants in the sand</strong> have a slot of their own, too.</li></ul>
+<p>That is how a green valley becomes a desert with cactus or a cherry grove.</p>
+<h2 id="caves"><a href="#caves">Caves</a></h2>
+<p>Set <strong>Select the Builder</strong> to <strong>Cave Builder</strong>.</p>
+<div class=table><table><thead><tr><th>Setting</th><th>What it does</th></tr></thead><tbody><tr><td>Area</td><td>How large the block of stone is, from 40 to 200. Go up slowly.</td></tr><tr><td>Tunnel Density</td><td>How many tunnels. Good values lie between 2 and 20.</td></tr><tr><td>Tunnel Scale</td><td>How wide they are.</td></tr><tr><td>Tunnel Shape</td><td>The cut through a tunnel. <em>Custom Shape</em> takes your own.</td></tr><tr><td>Tunnel Seed</td><td>Other tunnels.</td></tr><tr><td>Fluid</td><td>Lava or water on the floor, with its height.</td></tr></tbody></table></div>
+<p><strong>Stone Layer</strong> and <strong>Deep Slate Layer</strong> hold the ores: coal, copper, iron, gold, lapis, emerald, redstone and diamond. Each can be switched off, made rarer or larger, and most of them can glow.</p>
+<p><strong>Ore X Ray</strong> hides the stone, and you see where the ore lies.</p>
+<figure class="picture"><img src="../media/voxel-caves.jpg" alt="" loading="lazy"><figcaption><p>Tunnels, lava and ore. The last picture shows Ore X Ray</p></figcaption></figure>
+<p>A cave is dark. Put a light inside and look for it with <strong>Ore X Ray</strong> on, or let the ore glow.</p>
+<h2 id="turn-it-into-a-mesh"><a href="#turn-it-into-a-mesh">Turn it into a mesh</a></h2>
+<p>To sculpt it, edit it by hand or take it to another program, choose <strong>Object &gt; Convert &gt; Mesh</strong>. You get one mesh with its materials and UVs. The sliders are gone after that, so save a copy first.</p>
+<h2 id="if-something-goes-wrong"><a href="#if-something-goes-wrong">If something goes wrong</a></h2>
+<div class=table><table><thead><tr><th>What you see</th><th>Do this</th></tr></thead><tbody><tr><td>No settings</td><td>Click the world, then the wrench in the Properties editor. The <em>Voxel Builder</em> tab only holds <strong>Launch</strong>.</td></tr><tr><td>Settings are missing, for example <em>Select the Builder</em></td><td>The world was made with Blender 4.4. Use that version or a newer one.</td></tr><tr><td><strong>Launch</strong> is grey</td><td>There is a world in this file already. To start again, delete the object <em>VoxelBuilder</em>, or open a new file.</td></tr><tr><td>An error about <code>BLENDER_EEVEE_NEXT</code></td><td>The world is there. Choose Eevee in the <strong>Render</strong> tab yourself.</td></tr><tr><td>Everything is grey</td><td>Press <kbd>Z</kbd> and choose <em>Rendered</em> or <em>Material Preview</em>.</td></tr><tr><td>Blender gets slow</td><td>Lower <em>Map Size</em>, keep <em>Interior Culling</em> on, and switch <em>Trees</em> and <em>Terrain</em> off while you work.</td></tr><tr><td>Blocks have gaps</td><td>Your own block isn't a cube of one block. Apply its scale with <kbd>Ctrl</kbd> <kbd>A</kbd>.</td></tr><tr><td><em>Voxel Builder</em> stands in the add-on list twice</td><td>One is an older version. Remove it.</td></tr></tbody></table></div>
+<p>Still stuck? Write to us from the page where you bought it, with your Blender version and the text of the message.</p>
+<h2 id="good-to-know"><a href="#good-to-know">Good to know</a></h2>
+<p>This is not an official Minecraft product. It is not approved by or associated with Mojang or Microsoft.</p>
+<footer><a href="../posefill/">Next: PoseFill AI</a></footer></main></div>
+<script src="../assets/site.js" data-up="../"></script>
+</body>
+</html>

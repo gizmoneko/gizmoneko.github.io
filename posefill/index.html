@@ -13,7 +13,7 @@
 <body>
 <a class="skip" href="#main">Skip to the text</a>
 <header class="bar"><a class="home" href="../"><img src="../assets/logo.svg" alt="" width="34" height="34">gizmoNeko <span>docs</span></a>
-<nav aria-label="Products"><a href="../posefill/" aria-current=page>PoseFill AI</a><a href="../glyph/">Glyph</a><a href="../anime-hair-studio/">Anime Hair Studio</a><a href="../tilesnap/">TileSnap</a><a href="../celtrace/">CelTrace</a><a href="../bmixer/">BMixer+</a></nav>
+<nav aria-label="Products"><a href="../posefill/" aria-current=page>PoseFill AI</a><a href="../glyph/">Glyph</a><a href="../anime-hair-studio/">Anime Hair Studio</a><a href="../tilesnap/">TileSnap</a><a href="../celtrace/">CelTrace</a><a href="../bmixer/">BMixer+</a><a href="../barray/">BArray</a><a href="../bref/">BRef</a><a href="../world-generator/">World Generator</a></nav>
 <div class="find"><input type="search" placeholder="Search" aria-label="Search the documentation" autocomplete="off"><div class="hits" hidden></div></div>
 <a class="shop" href="https://gizmoneko.gumroad.com">Shop</a></header>
 <div class="page posefill">
@@ -21,7 +21,7 @@
 <main id="main"><div class="title"><h1>PoseFill AI</h1><p>Key poses to full animation, inside Blender</p><p class="needs">Blender 4.5 or newer · Windows 10/11 · NVIDIA RTX 20 series or newer, 8 GB</p></div>
 <h2 id="start-here"><a href="#start-here">Start here</a></h2>
 <p>You pose a few frames or type one sentence, and the frames in between are filled in on your own rig. Everything runs on your computer.</p>
-<figure class="film"><video controls preload=metadata width="1280" height="720" poster="../media/posefill-film.jpg" src="../media/posefill-film.mp4"></video><figcaption>The whole thing in half a minute</figcaption></figure>
+<figure class="film"><video controls preload=metadata width="1280" height="720" poster="../media/posefill-film.jpg" src="../media/posefill-film.mp4"></video><figcaption><p>The whole thing in half a minute</p></figcaption></figure>
 <h3 id="install"><a href="#install">Install</a></h3>
 <ol><li>In Blender open <strong>Edit &gt; Preferences &gt; Get Extensions</strong>. In the menu at the top right choose <strong>Install from Disk…</strong> and pick the <code>posefill_ai</code> zip.</li><li>In the 3D Viewport press <kbd>N</kbd> and open the <strong>PoseFill</strong> tab.</li><li>Press <strong>Install AI Engine</strong>. The window shows the size, the folder and the licenses. Tick <em>I accept these licenses</em> and press <strong>Install</strong>.</li><li>When the panel says <em>AI engine installed</em>, you are ready.</li></ol>
 <p>The engine is one download of about 22 GB and takes about 30 GB on the disk. You can go on working meanwhile. Afterwards no internet is needed.</p>
@@ -30,20 +30,20 @@
 <h2 id="your-first-animation"><a href="#your-first-animation">Your first animation</a></h2>
 <ol><li>Select your character's <strong>armature</strong>, or any of its meshes, and press <strong>Animate This Character</strong>. Look at <em>Bones matched</em>: hips, legs and arms should be there.</li><li>Set the frame range on the timeline, up to 30 seconds.</li><li>Type what happens, for example <code>walks forward, stops and waves</code>, or pick one from <em>Ready-made motions</em>.</li><li>Press <strong>Generate Motion</strong>. The first result is on your character. Under <strong>Results</strong> you switch to the others.</li><li>Do you like one? Press <strong>Keep</strong>. It goes to <em>Saved motions</em>, and the next Generate leaves it alone.</li></ol>
 <p>The first Generate after starting Blender takes longer, because the model is loaded.</p>
-<figure class="loop"><video muted loop playsinline preload=metadata data-loop width="1280" height="720" src="../media/posefill-dance.mp4#t=0.1"></video><figcaption>“A person dances, raising both arms and spinning around.”</figcaption></figure>
+<figure class="loop"><video muted loop playsinline preload=metadata data-loop width="1280" height="720" src="../media/posefill-dance.mp4#t=0.1"></video><figcaption><p>“A person dances, raising both arms and spinning around.”</p></figcaption></figure>
 <h2 id="key-poses"><a href="#key-poses">Key poses</a></h2>
 <p>Pose the character on the frames that matter and press <kbd>I</kbd>: the first frame, the last one, any in between. The motion goes exactly through them.</p>
-<figure class="loop"><video muted loop playsinline preload=metadata data-loop width="1280" height="720" src="../media/posefill-keys.mp4#t=0.1"></video><figcaption>Four poses in, a whole move out</figcaption></figure>
+<figure class="loop"><video muted loop playsinline preload=metadata data-loop width="1280" height="720" src="../media/posefill-keys.mp4#t=0.1"></video><figcaption><p>Four poses in, a whole move out</p></figcaption></figure>
 <ul><li><strong>One limb only.</strong> Key a single arm or foot on a frame, and only that one is held there. The rest moves freely.</li><li><strong>Edit Key Poses</strong> brings your poses back, with your IK and FK settings, so that you can change them.</li><li><strong>The list</strong> shows each pose and what it holds. A click jumps to it.</li><li><strong>Characters that are animated already:</strong> put timeline markers (<kbd>M</kbd>) on the frames to use.</li><li><strong>Hands</strong> you key, such as a fist or a pointing finger, stay on those frames.</li></ul>
 <h2 id="what-to-type"><a href="#what-to-type">What to type</a></h2>
 <p>Say who does what, and how, in one plain sentence: <code>a person dances, raising both arms and spinning around</code>. One action at a time works best.</p>
 <p>For a longer story use <strong>Change Prompt Here</strong> on a later frame: frame 1 <code>walks forward</code>, frame 90 <code>sits down</code>. Each part is made in turn and joined smoothly.</p>
-<figure class="tube"><a href="https://www.youtube.com/watch?v=ox7c-QKZ_n8" data-tube="ox7c-QKZ_n8"><img src="https://i.ytimg.com/vi/ox7c-QKZ_n8/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i></i></a><figcaption>How to make AI animation actually work<span>2:07</span></figcaption></figure>
+<figure class="tube"><a href="https://www.youtube.com/watch?v=ox7c-QKZ_n8" data-tube="ox7c-QKZ_n8"><img src="https://i.ytimg.com/vi/ox7c-QKZ_n8/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i></i></a><figcaption><p>How to make AI animation actually work</p><span>2:07</span></figcaption></figure>
 <ol class="chapters"><li><a href="https://www.youtube.com/watch?v=ox7c-QKZ_n8&t=17s" data-at="ox7c-QKZ_n8"><b>0:17</b>Key poses from text</a></li><li><a href="https://www.youtube.com/watch?v=ox7c-QKZ_n8&t=29s" data-at="ox7c-QKZ_n8"><b>0:29</b>One action per prompt</a></li><li><a href="https://www.youtube.com/watch?v=ox7c-QKZ_n8&t=45s" data-at="ox7c-QKZ_n8"><b>0:45</b>Fix a floating jump</a></li><li><a href="https://www.youtube.com/watch?v=ox7c-QKZ_n8&t=69s" data-at="ox7c-QKZ_n8"><b>1:09</b>Fix a spinning kick</a></li><li><a href="https://www.youtube.com/watch?v=ox7c-QKZ_n8&t=87s" data-at="ox7c-QKZ_n8"><b>1:27</b>Fix a landing</a></li><li><a href="https://www.youtube.com/watch?v=ox7c-QKZ_n8&t=100s" data-at="ox7c-QKZ_n8"><b>1:40</b>The last pose</a></li></ol>
 <h2 id="paths-loops-and-timing"><a href="#paths-loops-and-timing">Paths, loops and timing</a></h2>
 <h3 id="walk-along-a-line"><a href="#walk-along-a-line">Walk along a line</a></h3>
 <p>Draw a curve on the floor (<kbd>Shift</kbd> <kbd>A</kbd> &gt; Curve) and pick it as <em>Path</em>. The character follows it at an even speed. The panel tells you when that speed means running.</p>
-<figure class="loop"><video muted loop playsinline preload=metadata data-loop width="1280" height="720" src="../media/posefill-path.mp4#t=0.1"></video><figcaption>The curve on the floor is the way</figcaption></figure>
+<figure class="loop"><video muted loop playsinline preload=metadata data-loop width="1280" height="720" src="../media/posefill-path.mp4#t=0.1"></video><figcaption><p>The curve on the floor is the way</p></figcaption></figure>
 <h3 id="loops"><a href="#loops">Loops</a></h3>
 <p>Tick <em>Loop</em> and describe something that repeats, such as <code>walks forward</code>. You get a cycle without a seam, 0.7 to about 6 seconds long.</p>
 <p><strong>In place</strong>, next to it, takes the travel away, so the character stays on the spot for a game engine. It works for a single motion, too: a backflip lands where it took off. Height and spin stay.</p>
@@ -53,16 +53,16 @@
 <p>The <strong>Layers</strong> row switches each finishing touch on and off. The result on the screen changes right away.</p>
 <h3 id="physics"><a href="#physics">Physics</a></h3>
 <p>Jumps, flips and falls follow real gravity.</p>
-<figure class="loop"><video muted loop playsinline preload=metadata data-loop width="1278" height="626" src="../media/posefill-physics.mp4#t=0.1"></video><figcaption>Left off, right on</figcaption></figure>
+<figure class="loop"><video muted loop playsinline preload=metadata data-loop width="1278" height="626" src="../media/posefill-physics.mp4#t=0.1"></video><figcaption><p>Left off, right on</p></figcaption></figure>
 <h3 id="loose-parts"><a href="#loose-parts">Loose parts</a></h3>
 <p>Hair, skirts, tails, capes and ribbons swing with the body. <em>Looseness</em> makes them looser or tighter. They are found by the names of their bones, or by VRM spring bones.</p>
-<figure class="loop"><video muted loop playsinline preload=metadata data-loop width="1278" height="626" src="../media/posefill-loose.mp4#t=0.1"></video><figcaption>Left off, right on</figcaption></figure>
+<figure class="loop"><video muted loop playsinline preload=metadata data-loop width="1278" height="626" src="../media/posefill-loose.mp4#t=0.1"></video><figcaption><p>Left off, right on</p></figcaption></figure>
 <h3 id="collisions"><a href="#collisions">Collisions</a></h3>
 <p>Hands and arms stay outside the body, measured on your mesh.</p>
-<figure class="loop"><video muted loop playsinline preload=metadata data-loop width="1278" height="626" src="../media/posefill-collisions.mp4#t=0.1"></video><figcaption>Left off, right on</figcaption></figure>
+<figure class="loop"><video muted loop playsinline preload=metadata data-loop width="1278" height="626" src="../media/posefill-collisions.mp4#t=0.1"></video><figcaption><p>Left off, right on</p></figcaption></figure>
 <h3 id="face-and-mouth"><a href="#face-and-mouth">Face and mouth</a></h3>
 <p>Blinks, eye movement and moods come from what you typed. The mouth has three settings: Auto, Talk and Closed. <strong>Talk</strong> follows a sound strip in the Video Sequencer, if there is one, otherwise the text. The face needs VRoid/VRM shapes or the jaw of a Rigify face.</p>
-<figure class="loop"><video muted loop playsinline preload=metadata data-loop width="1280" height="720" src="../media/posefill-talk.mp4#t=0.1"></video><figcaption>Talks, and looks at your camera</figcaption></figure>
+<figure class="loop"><video muted loop playsinline preload=metadata data-loop width="1280" height="720" src="../media/posefill-talk.mp4#t=0.1"></video><figcaption><p>Talks, and looks at your camera</p></figcaption></figure>
 <h3 id="the-others"><a href="#the-others">The others</a></h3>
 <div class=table><table><thead><tr><th>Layer</th><th>What it does</th></tr></thead><tbody><tr><td>Feet planted</td><td>Feet on the ground do not slide.</td></tr><tr><td>Hands</td><td>Relaxed hands, fists, pointing, hands on hips.</td></tr><tr><td>Look at</td><td>Head and eyes follow an object or a character. Press <strong>Fit Again</strong> after moving the target.</td></tr></tbody></table></div>
 <h2 id="export"><a href="#export">Export</a></h2>

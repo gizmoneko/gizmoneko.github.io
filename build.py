@@ -15,9 +15,9 @@ import pathlib
 import re
 
 HERE = pathlib.Path(__file__).parent
-ORDER = ["posefill", "glyph", "anime-hair-studio", "tilesnap", "celtrace", "bmixer"]
+ORDER = ["posefill", "glyph", "anime-hair-studio", "tilesnap", "celtrace", "bmixer", "barray", "bref", "world-generator"]
 SHOP = "https://gizmoneko.gumroad.com"
-KEYS = {"N", "M", "I", "G", "Space", "Shift", "Alt", "A", "P", "Ctrl", "Tab", "S", "X", "Z", "Esc", "Wheel"}
+KEYS = {"N", "M", "I", "G", "Space", "Shift", "Alt", "A", "P", "Ctrl", "Tab", "S", "X", "Z", "Esc", "Wheel", "K"}
 
 
 def seconds(t):
@@ -68,12 +68,12 @@ def special(line):
         extra = "controls preload=metadata" if kind == "film" else "muted loop playsinline preload=metadata data-loop"
         still = p[0].replace(".mp4", ".jpg")
         first = f' poster="../media/{still}" src="../media/{p[0]}"' if (HERE / "media" / still).exists() else f' src="../media/{p[0]}#t=0.1"'
-        return f'<figure class="{kind}"><video {extra} {size(p[0])}{first}></video><figcaption>{inline(p[1])}</figcaption></figure>'
+        return f'<figure class="{kind}"><video {extra} {size(p[0])}{first}></video><figcaption><p>{inline(p[1])}</p></figcaption></figure>'
     if kind == "picture":
-        return f'<figure class="picture"><img src="../media/{p[0]}" alt="" loading="lazy"><figcaption>{inline(p[1])}</figcaption></figure>'
+        return f'<figure class="picture"><img src="../media/{p[0]}" alt="" loading="lazy"><figcaption><p>{inline(p[1])}</p></figcaption></figure>'
     if kind == "youtube":
         return (f'<figure class="tube"><a href="https://www.youtube.com/watch?v={p[0]}" data-tube="{p[0]}"><img src="https://i.ytimg.com/vi/{p[0]}/hqdefault.jpg" alt="" loading="lazy" width="480" height="360">'
-                f'<i></i></a><figcaption>{inline(p[1])}<span>{p[2]}</span></figcaption></figure>')
+                f'<i></i></a><figcaption><p>{inline(p[1])}</p><span>{p[2]}</span></figcaption></figure>')
     if kind == "chapters":
         items = "".join(f'<li><a href="https://www.youtube.com/watch?v={p[0]}&t={seconds(x.split(" ", 1)[0])}s" data-at="{p[0]}"><b>{x.split(" ", 1)[0]}</b>{inline(x.split(" ", 1)[1])}</a></li>' for x in p[1:])
         return f'<ol class="chapters">{items}</ol>'
@@ -152,7 +152,7 @@ def convert(text):
 
 
 def page(title, body, up, here="", about=""):
-    links = "".join(f'<a href="{up}{k}/"{" aria-current=page" if k == here else ""}>{PAGES[k]["title"]}</a>' for k in ORDER)
+    links = "".join(f'<a href="{up}{k}/"{" aria-current=page" if k == here else ""}>{PAGES[k].get("short", PAGES[k]["title"])}</a>' for k in ORDER)
     return f"""<!doctype html>
 <html lang="en">
 <head>

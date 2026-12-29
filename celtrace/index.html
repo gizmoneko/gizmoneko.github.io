@@ -13,7 +13,7 @@
 <body>
 <a class="skip" href="#main">Skip to the text</a>
 <header class="bar"><a class="home" href="../"><img src="../assets/logo.svg" alt="" width="34" height="34">gizmoNeko <span>docs</span></a>
-<nav aria-label="Products"><a href="../posefill/">PoseFill AI</a><a href="../glyph/">Glyph</a><a href="../anime-hair-studio/">Anime Hair Studio</a><a href="../tilesnap/">TileSnap</a><a href="../celtrace/" aria-current=page>CelTrace</a><a href="../bmixer/">BMixer+</a></nav>
+<nav aria-label="Products"><a href="../posefill/">PoseFill AI</a><a href="../glyph/">Glyph</a><a href="../anime-hair-studio/">Anime Hair Studio</a><a href="../tilesnap/">TileSnap</a><a href="../celtrace/" aria-current=page>CelTrace</a><a href="../bmixer/">BMixer+</a><a href="../barray/">BArray</a><a href="../bref/">BRef</a><a href="../world-generator/">World Generator</a></nav>
 <div class="find"><input type="search" placeholder="Search" aria-label="Search the documentation" autocomplete="off"><div class="hits" hidden></div></div>
 <a class="shop" href="https://gizmoneko.gumroad.com">Shop</a></header>
 <div class="page celtrace">
@@ -21,19 +21,19 @@
 <main id="main"><div class="title"><h1>CelTrace</h1><p>Video to Grease Pencil drawings you can edit</p><p class="needs">Blender 4.5 or newer · Tested on Windows</p></div>
 <h2 id="start-here"><a href="#start-here">Start here</a></h2>
 <p>CelTrace takes pictures from your video and traces each one into a Grease Pencil keyframe. After that they are ordinary strokes: move them, redraw them, give them another color. Everything runs on your computer.</p>
-<figure class="film"><video controls preload=metadata width="1920" height="1080" poster="../media/celtrace-film.jpg" src="../media/celtrace-film.mp4"></video><figcaption>From the video to the edited animation, in a minute and a half</figcaption></figure>
+<figure class="film"><video controls preload=metadata width="1920" height="1080" poster="../media/celtrace-film.jpg" src="../media/celtrace-film.mp4"></video><figcaption><p>From the video to the edited animation, in a minute and a half</p></figcaption></figure>
 <h3 id="install"><a href="#install">Install</a></h3>
 <ol><li>Is <strong>Video to Grease Pencil</strong> or an older CelTrace installed? Switch it off first. They use the same commands.</li><li>In Blender open <strong>Edit &gt; Preferences &gt; Add-ons</strong>. In the menu at the top right choose <strong>Install from Disk…</strong> and pick <code>celtrace-1.0.0.zip</code>. Don't unpack it.</li><li>See that <strong>CelTrace</strong> is switched on.</li></ol>
 <p><code>CelTrace-Examples-1.0.0.zip</code> holds four videos, four Blender scenes and the film above. Unpack it into a folder of its own and keep the files together. The scenes were saved in Blender 5.3. In an older Blender import the videos instead.</p>
 <h2 id="your-first-clip"><a href="#your-first-clip">Your first clip</a></h2>
 <ol><li>Start a new scene at 24 fps and stay in <em>Object Mode</em>.</li><li>In the 3D Viewport press <kbd>N</kbd> and open the <strong>CelTrace</strong> tab.</li><li>Press <strong>Choose Video</strong> and pick <code>Hop.mp4</code> from the examples.</li><li>Choose <strong>Entire Video</strong> and 2 under <em>Sample every</em>. Leave <em>Merge Repeats</em> on Auto and <em>Timeline Start</em> on 1.</li><li>Under <strong>Drawing Style</strong> choose <strong>Ink</strong>, and <em>Lines Only</em> for the colors.</li><li>Press <strong>Preview First Frame</strong> to see how it will look. Delete that drawing before you go on.</li><li>Press <strong>Import as Animation</strong> and play it.</li></ol>
-<figure class="loop"><video muted loop playsinline preload=metadata data-loop width="1280" height="720" src="../media/celtrace-trace.mp4#t=0.1"></video><figcaption>24 drawings for two seconds, each with its key</figcaption></figure>
+<figure class="loop"><video muted loop playsinline preload=metadata data-loop width="1280" height="720" src="../media/celtrace-trace.mp4#t=0.1"></video><figcaption><p>24 drawings for two seconds, each with its key</p></figcaption></figure>
 <p><strong>Show Drawing</strong> selects the result and brings it into view.</p>
 <h2 id="timing"><a href="#timing">Timing</a></h2>
 <h3 id="how-often-to-draw"><a href="#how-often-to-draw">How often to draw</a></h3>
 <div class=table><table><thead><tr><th>Sample every</th><th>In 10 seconds at 24 fps</th></tr></thead><tbody><tr><td>1 frame</td><td>up to 240 drawings</td></tr><tr><td>2 frames</td><td>up to 120 drawings</td></tr><tr><td>3 frames</td><td>up to 80 drawings</td></tr><tr><td>More</td><td>any step up to 120 frames</td></tr></tbody></table></div>
 <p>The clip always stays as long as it was. Each drawing is only held longer.</p>
-<figure class="loop"><video muted loop playsinline preload=metadata data-loop width="1280" height="720" src="../media/celtrace-timing.mp4#t=0.1"></video><figcaption>On twos: half the drawings, the same two seconds</figcaption></figure>
+<figure class="loop"><video muted loop playsinline preload=metadata data-loop width="1280" height="720" src="../media/celtrace-timing.mp4#t=0.1"></video><figcaption><p>On twos: half the drawings, the same two seconds</p></figcaption></figure>
 <aside>Set your scene to the frame rate of the video before you import. Otherwise some drawings can fall on the same frame, and only the first of them stays.</aside>
 <h3 id="only-a-part"><a href="#only-a-part">Only a part</a></h3>
 <p>Choose <strong>Custom</strong> and set <em>From</em> and <em>To</em>. Frames count from 1, and both ends are included. <em>To</em> at 0 means the end of the clip. <em>Timeline Start</em> is where the first drawing goes in your scene.</p>
@@ -46,7 +46,7 @@
 <p>The last drawing stays until another key follows.</p>
 <h2 id="edit-the-drawings"><a href="#edit-the-drawings">Edit the drawings</a></h2>
 <ol><li>Select the drawing, go to <em>Edit Mode</em> and keep the overlays on.</li><li>Select strokes. Move them with <kbd>G</kbd>, make them larger or smaller with <kbd>S</kbd>.</li><li>For a new color give them another material.</li></ol>
-<figure class="loop"><video muted loop playsinline preload=metadata data-loop width="1280" height="720" src="../media/celtrace-edit.mp4#t=0.1"></video><figcaption>The butterfly grows, comes closer and turns red</figcaption></figure>
+<figure class="loop"><video muted loop playsinline preload=metadata data-loop width="1280" height="720" src="../media/celtrace-edit.mp4#t=0.1"></video><figcaption><p>The butterfly grows, comes closer and turns red</p></figcaption></figure>
 <p>What you do changes the drawing you are on. To change several at once, turn on <em>multiframe editing</em>. If you traced colors, <strong>Lines</strong> and <strong>Fills</strong> are two layers. Unlock <em>Fills</em> to work on it.</p>
 <h2 id="the-look"><a href="#the-look">The look</a></h2>
 <div class=table><table><thead><tr><th>Drawing Style</th><th>Good for</th></tr></thead><tbody><tr><td>Auto</td><td>Decides for each picture.</td></tr><tr><td>Ink</td><td>Clean line art.</td></tr><tr><td>Outlines</td><td>Shaded pictures: it draws the edges.</td></tr></tbody></table></div>
@@ -60,7 +60,7 @@
 <p>Clean, dark lines on a light ground, or flat colors. Photographs, soft gradients, motion blur and strong compression need cleaning up afterwards.</p>
 <p>CelTrace traces the pictures that are there. It does not choose key poses, does not draw what lies in between, and does not guess colors for a black and white clip.</p>
 <p>Is your shot long? Try a few seconds of it first, with <strong>Custom</strong> and <strong>Draft</strong>.</p>
-<figure class="loop"><video muted loop playsinline preload=metadata data-loop width="1280" height="720" src="../media/celtrace-scenes.mp4#t=0.1"></video><figcaption>The four example scenes. Their colors were added after tracing</figcaption></figure>
+<figure class="loop"><video muted loop playsinline preload=metadata data-loop width="1280" height="720" src="../media/celtrace-scenes.mp4#t=0.1"></video><figcaption><p>The four example scenes. Their colors were added after tracing</p></figcaption></figure>
 <h2 id="if-something-goes-wrong"><a href="#if-something-goes-wrong">If something goes wrong</a></h2>
 <div class=table><table><thead><tr><th>What you see</th><th>Do this</th></tr></thead><tbody><tr><td>No <em>CelTrace</em> tab</td><td>Press <kbd>N</kbd> in the 3D Viewport, and look in the preferences whether CelTrace is switched on.</td></tr><tr><td>Its buttons behave oddly</td><td>Switch off <em>Video to Grease Pencil</em> and older versions of CelTrace, then start Blender again.</td></tr><tr><td>Two drawings on top of each other</td><td>The preview is still there. Delete or hide it.</td></tr><tr><td>Fewer drawings than expected</td><td><em>Merge Repeats</em> holds what stays the same. Set it to <em>Off</em> for a key each time.</td></tr><tr><td>Specks in the background</td><td>Raise <em>Threshold</em> under <strong>Advanced Settings &gt; Detection</strong>. With <em>Outlines</em> it is <em>Contrast</em>.</td></tr><tr><td>It takes very long</td><td>Use <em>Draft</em>, a larger step or a shorter part.</td></tr></tbody></table></div>
 <p>Still stuck? Write to us from the page where you bought it, with your Blender version and the text of the message.</p>

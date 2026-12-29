@@ -13,7 +13,7 @@
 <body>
 <a class="skip" href="#main">Skip to the text</a>
 <header class="bar"><a class="home" href="../"><img src="../assets/logo.svg" alt="" width="34" height="34">gizmoNeko <span>docs</span></a>
-<nav aria-label="Products"><a href="../posefill/">PoseFill AI</a><a href="../glyph/">Glyph</a><a href="../anime-hair-studio/">Anime Hair Studio</a><a href="../tilesnap/" aria-current=page>TileSnap</a><a href="../celtrace/">CelTrace</a><a href="../bmixer/">BMixer+</a></nav>
+<nav aria-label="Products"><a href="../posefill/">PoseFill AI</a><a href="../glyph/">Glyph</a><a href="../anime-hair-studio/">Anime Hair Studio</a><a href="../tilesnap/" aria-current=page>TileSnap</a><a href="../celtrace/">CelTrace</a><a href="../bmixer/">BMixer+</a><a href="../barray/">BArray</a><a href="../bref/">BRef</a><a href="../world-generator/">World Generator</a></nav>
 <div class="find"><input type="search" placeholder="Search" aria-label="Search the documentation" autocomplete="off"><div class="hits" hidden></div></div>
 <a class="shop" href="https://gizmoneko.gumroad.com">Shop</a></header>
 <div class="page tilesnap">
@@ -21,14 +21,14 @@
 <main id="main"><div class="title"><h1>TileSnap</h1><p>Paint 3D worlds from any tileset</p><p class="needs">Blender 4.2 LTS or newer · Windows, macOS and Linux</p></div>
 <h2 id="start-here"><a href="#start-here">Start here</a></h2>
 <p>Pick tiles from a picture and click them into the 3D view. TileSnap builds real geometry with the texture on it while you paint, without modeling or unwrapping.</p>
-<figure class="film"><video controls preload=metadata width="1600" height="900" poster="../media/tilesnap-shrine.jpg" src="../media/tilesnap-shrine.mp4"></video><figcaption>A shrine by the sea, built from one tileset</figcaption></figure>
+<figure class="film"><video controls preload=metadata width="1600" height="900" poster="../media/tilesnap-shrine.jpg" src="../media/tilesnap-shrine.mp4"></video><figcaption><p>A shrine by the sea, built from one tileset</p></figcaption></figure>
 <h3 id="install"><a href="#install">Install</a></h3>
 <ol><li>In Blender open <strong>Edit &gt; Preferences &gt; Get Extensions</strong>. In the menu at the top right choose <strong>Install from Disk…</strong> and pick the <code>tilesnap</code> zip. Don't unpack it.</li><li>In the 3D Viewport press <kbd>N</kbd> and open the <strong>Tileset</strong> tab.</li></ol>
 <h3 id="what-the-files-are"><a href="#what-the-files-are">What the files are</a></h3>
 <div class=table><table><thead><tr><th>File</th><th>What it is</th></tr></thead><tbody><tr><td><code>tilesnap-0.1.0.zip</code></td><td>The add-on. This is all you need to start.</td></tr><tr><td><code>TileSnap_Free_Tilesets.zip</code></td><td>20 tilesets to build with. Unpack it anywhere, for example in your Documents folder. <a href="#the-20-tilesets">What is in it</a></td></tr><tr><td><code>tilesnap_mcp-0.1.0.zip</code></td><td>Only for <a href="#build-with-an-ai-assistant">building with an AI assistant</a>.</td></tr></tbody></table></div>
 <h2 id="your-first-scene"><a href="#your-first-scene">Your first scene</a></h2>
 <ol><li>In the <strong>Tileset</strong> tab press <strong>Start</strong>. The tileset viewer appears in the viewport.</li><li>Press <strong>Import to Slot A</strong> and choose a tileset, for example <code>farm.png</code> from the folder <code>farm</code>.</li><li>Switch on <strong>Edit</strong>. Under <strong>Tileset Settings</strong> set <em>Columns</em> 10, <em>Rows</em> 8, <em>Cell Width</em> 32 and <em>Cell Height</em> 32.</li><li>Switch back to <strong>Build</strong>. Click a tile in the viewer, then click in the viewport. Hold the button to go on painting.</li><li>Press <kbd>Z</kbd> and choose <em>Material Preview</em> to see the textures.</li><li><kbd>Esc</kbd> or <strong>Stop</strong> ends it.</li></ol>
-<figure class="loop"><video muted loop playsinline preload=metadata data-loop width="1278" height="794" src="../media/tilesnap-paint.mp4#t=0.1"></video><figcaption>Drag open a whole field, or click tile by tile</figcaption></figure>
+<figure class="loop"><video muted loop playsinline preload=metadata data-loop width="1278" height="794" src="../media/tilesnap-paint.mp4#t=0.1"></video><figcaption><p>Drag open a whole field, or click tile by tile</p></figcaption></figure>
 <p>Everything you build goes into one object, <code>TilesetMesh</code>. <kbd>Ctrl</kbd> <kbd>Z</kbd> works while you paint.</p>
 <aside>All 20 tilesets have the same grid of 10 x 8. Save it once as a <a href="#presets">preset</a>, and the next one is ready with a click.</aside>
 <h2 id="the-tileset-viewer"><a href="#the-tileset-viewer">The tileset viewer</a></h2>
@@ -51,11 +51,11 @@
 <h2 id="autotiling"><a href="#autotiling">Autotiling</a></h2>
 <p>Borders draw themselves: ponds, roads, carpets, plateaus.</p>
 <ol><li>In the viewer drag over a block of 3 x 3 cells: four corners, four borders, and the middle.</li><li>Switch on <strong>Autotiling</strong>.</li><li>Paint. Each tile takes the corner, border or middle that suits its neighbors.</li></ol>
-<figure class="loop"><video muted loop playsinline preload=metadata data-loop width="1280" height="780" src="../media/tilesnap-autotile.mp4#t=0.1"></video><figcaption>The stones find their place round the water</figcaption></figure>
+<figure class="loop"><video muted loop playsinline preload=metadata data-loop width="1280" height="780" src="../media/tilesnap-autotile.mp4#t=0.1"></video><figcaption><p>The stones find their place round the water</p></figcaption></figure>
 <p>In the 20 tilesets, the two blocks of 3 x 3 at the top left are made for it. Larger blocks work, too: their inner cells repeat.</p>
 <h2 id="the-20-tilesets"><a href="#the-20-tilesets">The 20 tilesets</a></h2>
 <p>Farm, shrine, pirate cove, desert, winter village, neon alley, crypt, graveyard, space station, castle, tavern, candy land and more. Each has a folder of its own.</p>
-<figure class="picture"><img src="../media/tilesnap-tilesets.jpg" alt="" loading="lazy"><figcaption>All of them are 10 cells across and 8 down</figcaption></figure>
+<figure class="picture"><img src="../media/tilesnap-tilesets.jpg" alt="" loading="lazy"><figcaption><p>All of them are 10 cells across and 8 down</p></figcaption></figure>
 <div class=table><table><thead><tr><th>File</th><th>What it is for</th></tr></thead><tbody><tr><td><code>farm.png</code></td><td>The tileset. Use this one, with cells of 32 pixels.</td></tr><tr><td><code>farm@4x.png</code></td><td>The same at four times the size, with cells of 128 pixels</td></tr><tr><td><code>farm_labeled.png</code></td><td>A map with the column and row of each cell</td></tr><tr><td><code>farm.json</code></td><td>The names of the cells, and which blocks are made for autotiling</td></tr><tr><td><code>farm.tsx</code></td><td>The tileset for the map editor Tiled</td></tr></tbody></table></div>
 <p>Many have a picture that ends in <code>_emit.png</code>, too: windows, lanterns, lava. Connect it to <em>Emission Color</em> in the material, and they glow.</p>
 <h2 id="presets"><a href="#presets">Presets</a></h2>

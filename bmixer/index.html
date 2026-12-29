@@ -13,7 +13,7 @@
 <body>
 <a class="skip" href="#main">Skip to the text</a>
 <header class="bar"><a class="home" href="../"><img src="../assets/logo.svg" alt="" width="34" height="34">gizmoNeko <span>docs</span></a>
-<nav aria-label="Products"><a href="../posefill/">PoseFill AI</a><a href="../glyph/">Glyph</a><a href="../anime-hair-studio/">Anime Hair Studio</a><a href="../tilesnap/">TileSnap</a><a href="../celtrace/">CelTrace</a><a href="../bmixer/" aria-current=page>BMixer+</a></nav>
+<nav aria-label="Products"><a href="../posefill/">PoseFill AI</a><a href="../glyph/">Glyph</a><a href="../anime-hair-studio/">Anime Hair Studio</a><a href="../tilesnap/">TileSnap</a><a href="../celtrace/">CelTrace</a><a href="../bmixer/" aria-current=page>BMixer+</a><a href="../barray/">BArray</a><a href="../bref/">BRef</a><a href="../world-generator/">World Generator</a></nav>
 <div class="find"><input type="search" placeholder="Search" aria-label="Search the documentation" autocomplete="off"><div class="hits" hidden></div></div>
 <a class="shop" href="https://gizmoneko.gumroad.com">Shop</a></header>
 <div class="page bmixer">
@@ -21,10 +21,10 @@
 <main id="main"><div class="title"><h1>BMixer+</h1><p>Materials in layers, painted onto your model</p><p class="needs">Blender 4.3 to 5.0 · Cycles and Eevee</p></div>
 <h2 id="start-here"><a href="#start-here">Start here</a></h2>
 <p>BMixer stacks materials on top of each other. Each layer wraps around the model by itself, and a mask or your brush decides where it shows.</p>
-<figure class="loop"><video muted loop playsinline preload=metadata data-loop width="674" height="498" src="../media/bmixer-mix.mp4#t=0.1"></video><figcaption>One material over another</figcaption></figure>
+<figure class="loop"><video muted loop playsinline preload=metadata data-loop width="674" height="498" src="../media/bmixer-mix.mp4#t=0.1"></video><figcaption><p>One material over another</p></figcaption></figure>
 <h3 id="install"><a href="#install">Install</a></h3>
 <ol><li>In Blender open <strong>Edit &gt; Preferences &gt; Add-ons</strong>. In the menu at the top right choose <strong>Install from Disk…</strong> and pick the zip. Don't unpack it.</li><li>In the 3D Viewport press <kbd>N</kbd> and open the <strong>B-Series</strong> tab.</li></ol>
-<figure class="tube"><a href="https://www.youtube.com/watch?v=7vSr9Vts-RY" data-tube="7vSr9Vts-RY"><img src="https://i.ytimg.com/vi/7vSr9Vts-RY/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i></i></a><figcaption>The full tutorial<span>1:23:30</span></figcaption></figure>
+<figure class="tube"><a href="https://www.youtube.com/watch?v=7vSr9Vts-RY" data-tube="7vSr9Vts-RY"><img src="https://i.ytimg.com/vi/7vSr9Vts-RY/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i></i></a><figcaption><p>The full tutorial</p><span>1:23:30</span></figcaption></figure>
 <p>Every chapter below has a button that opens this film at the right moment.</p>
 <h2 id="set-up-the-library"><a href="#set-up-the-library">Set up the library</a></h2>
 <p class="watch"><a href="https://www.youtube.com/watch?v=7vSr9Vts-RY&t=37s">Watch this part <span>0:37</span></a></p>
@@ -34,7 +34,7 @@
 <div class=table><table><thead><tr><th>Channel</th><th>One of these words in the file name</th></tr></thead><tbody><tr><td>Base color</td><td>color, albedo, diffuse, basecolor</td></tr><tr><td>Normal</td><td>normal, nrm, normalgl</td></tr><tr><td>Roughness</td><td>roughness, rough</td></tr><tr><td>Metal</td><td>metallic, metalness, metal</td></tr><tr><td>Height</td><td>displacement, disp, height</td></tr><tr><td>Occlusion</td><td>ao, occlusion</td></tr><tr><td>Glow</td><td>emission, emissive</td></tr><tr><td>Transparency</td><td>alpha, opacity, mask</td></tr></tbody></table></div>
 <h2 id="your-first-material"><a href="#your-first-material">Your first material</a></h2>
 <ol><li>Select your object and press <strong>Create BMixer Material</strong>.</li><li>Say whether the mesh has good UVs. With <strong>No</strong>, BMixer makes some and wraps the textures around the model by itself.</li><li>Pick a material in the library. It goes to the layer that is active.</li><li>Press <code>+</code> in <strong>Texture Layers</strong> for the next one.</li></ol>
-<figure class="tube"><a href="https://www.youtube.com/watch?v=iZi5c0x7ZJo" data-tube="iZi5c0x7ZJo"><img src="https://i.ytimg.com/vi/iZi5c0x7ZJo/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i></i></a><figcaption>An axe from grey to finished<span>4:33</span></figcaption></figure>
+<figure class="tube"><a href="https://www.youtube.com/watch?v=iZi5c0x7ZJo" data-tube="iZi5c0x7ZJo"><img src="https://i.ytimg.com/vi/iZi5c0x7ZJo/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i></i></a><figcaption><p>An axe from grey to finished</p><span>4:33</span></figcaption></figure>
 <h2 id="the-buttons-on-top"><a href="#the-buttons-on-top">The buttons on top</a></h2>
 <p class="watch"><a href="https://www.youtube.com/watch?v=7vSr9Vts-RY&t=177s">Watch this part <span>2:57</span></a></p>
 <div class=table><table><thead><tr><th>Button</th><th>What it does</th></tr></thead><tbody><tr><td><strong>Sync Real Time</strong></td><td>Every change shows at once. On a heavy material switch it off and press <strong>Apply Changes</strong> when you are ready.</td></tr><tr><td><strong>Rebuild Material</strong></td><td>Builds all nodes anew. Try this first if something looks odd.</td></tr><tr><td><strong>Clean Orphaned Nodes</strong></td><td>Removes nodes that nothing uses.</td></tr></tbody></table></div>
@@ -54,7 +54,7 @@
 <h2 id="paint-a-layer-on"><a href="#paint-a-layer-on">Paint a layer on</a></h2>
 <p class="watch"><a href="https://www.youtube.com/watch?v=7vSr9Vts-RY&t=1232s">Watch this part <span>20:32</span></a></p>
 <p>From the second layer on there is a <strong>Brush Mode</strong>. The layer shows only where you paint.</p>
-<figure class="loop"><video muted loop playsinline preload=metadata data-loop width="840" height="630" src="../media/bmixer-paint.mp4#t=0.1"></video><figcaption>The material goes where the brush goes</figcaption></figure>
+<figure class="loop"><video muted loop playsinline preload=metadata data-loop width="840" height="630" src="../media/bmixer-paint.mp4#t=0.1"></video><figcaption><p>The material goes where the brush goes</p></figcaption></figure>
 <ol><li>Open <strong>Brush Mode</strong> and tick <strong>Enable Brush Mode</strong>.</li><li>Choose a resolution and press <strong>Start Painting</strong>.</li><li>Press <strong>Stop Painting</strong> when you are done. The cross beside it clears the layer.</li></ol>
 <h2 id="let-a-mask-decide"><a href="#let-a-mask-decide">Let a mask decide</a></h2>
 <p class="watch"><a href="https://www.youtube.com/watch?v=7vSr9Vts-RY&t=1969s">Watch this part <span>32:49</span></a></p>
@@ -85,11 +85,11 @@
 <p>Decals can go in, too: tick <strong>Bake Decals</strong>.</p>
 <p class="watch"><a href="https://www.youtube.com/watch?v=7vSr9Vts-RY&t=4762s">Watch this part <span>1:19:22</span></a></p>
 <h2 id="watch-it-on-real-models"><a href="#watch-it-on-real-models">Watch it on real models</a></h2>
-<div class="tubes"><figure class="tube"><a href="https://www.youtube.com/watch?v=zQpZDsEliXw" data-tube="zQpZDsEliXw"><img src="https://i.ytimg.com/vi/zQpZDsEliXw/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i></i></a><figcaption>Texturing a whole car<span>31:39</span></figcaption></figure><figure class="tube"><a href="https://www.youtube.com/watch?v=RxM2FyrEJhU" data-tube="RxM2FyrEJhU"><img src="https://i.ytimg.com/vi/RxM2FyrEJhU/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i></i></a><figcaption>Texturing an anime girl<span>17:23</span></figcaption></figure><figure class="tube"><a href="https://www.youtube.com/watch?v=JnLSaHyK-Vo" data-tube="JnLSaHyK-Vo"><img src="https://i.ytimg.com/vi/JnLSaHyK-Vo/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i></i></a><figcaption>Texturing WALL-E, a timelapse<span>6:48</span></figcaption></figure></div>
+<div class="tubes"><figure class="tube"><a href="https://www.youtube.com/watch?v=zQpZDsEliXw" data-tube="zQpZDsEliXw"><img src="https://i.ytimg.com/vi/zQpZDsEliXw/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i></i></a><figcaption><p>Texturing a whole car</p><span>31:39</span></figcaption></figure><figure class="tube"><a href="https://www.youtube.com/watch?v=RxM2FyrEJhU" data-tube="RxM2FyrEJhU"><img src="https://i.ytimg.com/vi/RxM2FyrEJhU/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i></i></a><figcaption><p>Texturing an anime girl</p><span>17:23</span></figcaption></figure><figure class="tube"><a href="https://www.youtube.com/watch?v=JnLSaHyK-Vo" data-tube="JnLSaHyK-Vo"><img src="https://i.ytimg.com/vi/JnLSaHyK-Vo/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i></i></a><figcaption><p>Texturing WALL-E, a timelapse</p><span>6:48</span></figcaption></figure></div>
 <h2 id="if-something-goes-wrong"><a href="#if-something-goes-wrong">If something goes wrong</a></h2>
 <div class=table><table><thead><tr><th>You see</th><th>Do this</th></tr></thead><tbody><tr><td>Something looks odd after many changes</td><td><strong>Rebuild Material</strong></td></tr><tr><td>Changes do not show</td><td>Is <strong>Sync Real Time</strong> off? Then press <strong>Apply Changes</strong>.</td></tr><tr><td>Blender got slow</td><td>Switch <strong>Sync Real Time</strong> off, lower the subdivision, hide layers you don't need.</td></tr><tr><td>The library is empty</td><td>Press the round arrow. The folder you chose must hold <em>folders</em> of materials, not the pictures themselves.</td></tr><tr><td>The texture is stretched</td><td>Set the layer to <strong>Triplanar</strong>, or unwrap the model again.</td></tr><tr><td>Baked textures have dark spots</td><td>Tick <strong>Use Smart UV Project for Baking</strong>, and use more samples.</td></tr></tbody></table></div>
 <p>Still stuck? Write to us from the page where you bought it. Say which Blender version you use and what you did just before.</p>
-<footer><a href="../posefill/">Next: PoseFill AI</a></footer></main></div>
+<footer><a href="../barray/">Next: BArray</a></footer></main></div>
 <script src="../assets/site.js" data-up="../"></script>
 </body>
 </html>
