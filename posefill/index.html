@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PoseFill AI documentation, gizmoNeko</title>
+<meta name="description" content="Key poses to full animation, inside Blender">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the text</a>
+<header class="bar"><a class="home" href="../"><img src="../assets/logo.svg" alt="" width="34" height="34">gizmoNeko <span>docs</span></a>
+<nav aria-label="Products"><a href="../posefill/" aria-current=page>PoseFill AI</a><a href="../glyph/">Glyph</a><a href="../bmixer/">BMixer+</a></nav>
+<div class="find"><input type="search" placeholder="Search" aria-label="Search the documentation" autocomplete="off"><div class="hits" hidden></div></div>
+<a class="shop" href="https://gizmoneko.gumroad.com">Shop</a></header>
+<div class="page posefill">
+<nav class="toc" aria-label="On this page"><details open><summary>On this page</summary><ol><li class="l2"><a href="#start-here">Start here</a></li><li class="l3"><a href="#install">Install</a></li><li class="l2"><a href="#your-first-animation">Your first animation</a></li><li class="l2"><a href="#key-poses">Key poses</a></li><li class="l2"><a href="#what-to-type">What to type</a></li><li class="l2"><a href="#paths-loops-and-timing">Paths, loops and timing</a></li><li class="l3"><a href="#walk-along-a-line">Walk along a line</a></li><li class="l3"><a href="#loops">Loops</a></li><li class="l3"><a href="#change-what-is-there">Change what is there</a></li><li class="l2"><a href="#layers">Layers</a></li><li class="l3"><a href="#physics">Physics</a></li><li class="l3"><a href="#loose-parts">Loose parts</a></li><li class="l3"><a href="#collisions">Collisions</a></li><li class="l3"><a href="#face-and-mouth">Face and mouth</a></li><li class="l3"><a href="#the-others">The others</a></li><li class="l2"><a href="#export">Export</a></li><li class="l2"><a href="#a-character-without-a-rig">A character without a rig</a></li><li class="l2"><a href="#which-rigs-work">Which rigs work</a></li><li class="l2"><a href="#memory-and-speed">Memory and speed</a></li><li class="l2"><a href="#if-something-goes-wrong">If something goes wrong</a></li><li class="l2"><a href="#licenses">Licenses</a></li></ol></details></nav>
+<main id="main"><div class="title"><h1>PoseFill AI</h1><p>Key poses to full animation, inside Blender</p><p class="needs">Blender 4.5 or newer · Windows 10/11 · NVIDIA RTX 20 series or newer, 8 GB</p></div>
+<h2 id="start-here"><a href="#start-here">Start here</a></h2>
+<p>You pose a few frames or type one sentence, and the frames in between are filled in on your own rig. Everything runs on your computer.</p>
+<figure class="film"><video controls preload=metadata width="1280" height="720" poster="../media/posefill-film.jpg" src="../media/posefill-film.mp4"></video><figcaption>The whole thing in half a minute</figcaption></figure>
+<h3 id="install"><a href="#install">Install</a></h3>
+<ol><li>In Blender open <strong>Edit &gt; Preferences &gt; Get Extensions</strong>. In the menu at the top right choose <strong>Install from Disk…</strong> and pick the <code>posefill_ai</code> zip.</li><li>In the 3D Viewport press <kbd>N</kbd> and open the <strong>PoseFill</strong> tab.</li><li>Press <strong>Install AI Engine</strong>. The window shows the size, the folder and the licenses. Tick <em>I accept these licenses</em> and press <strong>Install</strong>.</li><li>When the panel says <em>AI engine installed</em>, you are ready.</li></ol>
+<p>The engine is one download of about 22 GB and takes about 30 GB on the disk. You can go on working meanwhile. Afterwards no internet is needed.</p>
+<aside>The engine goes to <code>%LOCALAPPDATA%\PoseFill\engine</code>. For another drive set <em>Install location</em> in the add-on's preferences <strong>before</strong> you press Install.</aside>
+<p>To take it off again, use <strong>Remove AI Engine</strong> in the preferences. It deletes only what the installer put there.</p>
+<h2 id="your-first-animation"><a href="#your-first-animation">Your first animation</a></h2>
+<ol><li>Select your character's <strong>armature</strong>, or any of its meshes, and press <strong>Animate This Character</strong>. Look at <em>Bones matched</em>: hips, legs and arms should be there.</li><li>Set the frame range on the timeline, up to 30 seconds.</li><li>Type what happens, for example <code>walks forward, stops and waves</code>, or pick one from <em>Ready-made motions</em>.</li><li>Press <strong>Generate Motion</strong>. The first result is on your character. Under <strong>Results</strong> you switch to the others.</li><li>Do you like one? Press <strong>Keep</strong>. It goes to <em>Saved motions</em>, and the next Generate leaves it alone.</li></ol>
+<p>The first Generate after starting Blender takes longer, because the model is loaded.</p>
+<figure class="loop"><video muted loop playsinline preload=metadata data-loop width="1280" height="720" src="../media/posefill-dance.mp4#t=0.1"></video><figcaption>“A person dances, raising both arms and spinning around.”</figcaption></figure>
+<h2 id="key-poses"><a href="#key-poses">Key poses</a></h2>
+<p>Pose the character on the frames that matter and press <kbd>I</kbd>: the first frame, the last one, any in between. The motion goes exactly through them.</p>
+<figure class="loop"><video muted loop playsinline preload=metadata data-loop width="1280" height="720" src="../media/posefill-keys.mp4#t=0.1"></video><figcaption>Four poses in, a whole move out</figcaption></figure>
+<ul><li><strong>One limb only.</strong> Key a single arm or foot on a frame, and only that one is held there. The rest moves freely.</li><li><strong>Edit Key Poses</strong> brings your poses back, with your IK and FK settings, so that you can change them.</li><li><strong>The list</strong> shows each pose and what it holds. A click jumps to it.</li><li><strong>Characters that are animated already:</strong> put timeline markers (<kbd>M</kbd>) on the frames to use.</li><li><strong>Hands</strong> you key, such as a fist or a pointing finger, stay on those frames.</li></ul>
+<h2 id="what-to-type"><a href="#what-to-type">What to type</a></h2>
+<p>Say who does what, and how, in one plain sentence: <code>a person dances, raising both arms and spinning around</code>. One action at a time works best.</p>
+<p>For a longer story use <strong>Change Prompt Here</strong> on a later frame: frame 1 <code>walks forward</code>, frame 90 <code>sits down</code>. Each part is made in turn and joined smoothly.</p>
+<figure class="tube"><a href="https://www.youtube.com/watch?v=ox7c-QKZ_n8" data-tube="ox7c-QKZ_n8"><img src="https://i.ytimg.com/vi/ox7c-QKZ_n8/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i></i></a><figcaption>How to make AI animation actually work<span>2:07</span></figcaption></figure>
+<ol class="chapters"><li><a href="https://www.youtube.com/watch?v=ox7c-QKZ_n8&t=17s" data-at="ox7c-QKZ_n8"><b>0:17</b>Key poses from text</a></li><li><a href="https://www.youtube.com/watch?v=ox7c-QKZ_n8&t=29s" data-at="ox7c-QKZ_n8"><b>0:29</b>One action per prompt</a></li><li><a href="https://www.youtube.com/watch?v=ox7c-QKZ_n8&t=45s" data-at="ox7c-QKZ_n8"><b>0:45</b>Fix a floating jump</a></li><li><a href="https://www.youtube.com/watch?v=ox7c-QKZ_n8&t=69s" data-at="ox7c-QKZ_n8"><b>1:09</b>Fix a spinning kick</a></li><li><a href="https://www.youtube.com/watch?v=ox7c-QKZ_n8&t=87s" data-at="ox7c-QKZ_n8"><b>1:27</b>Fix a landing</a></li><li><a href="https://www.youtube.com/watch?v=ox7c-QKZ_n8&t=100s" data-at="ox7c-QKZ_n8"><b>1:40</b>The last pose</a></li></ol>
+<h2 id="paths-loops-and-timing"><a href="#paths-loops-and-timing">Paths, loops and timing</a></h2>
+<h3 id="walk-along-a-line"><a href="#walk-along-a-line">Walk along a line</a></h3>
+<p>Draw a curve on the floor (<kbd>Shift</kbd> <kbd>A</kbd> &gt; Curve) and pick it as <em>Path</em>. The character follows it at an even speed. The panel tells you when that speed means running.</p>
+<figure class="loop"><video muted loop playsinline preload=metadata data-loop width="1280" height="720" src="../media/posefill-path.mp4#t=0.1"></video><figcaption>The curve on the floor is the way</figcaption></figure>
+<h3 id="loops"><a href="#loops">Loops</a></h3>
+<p>Tick <em>Loop</em> and describe something that repeats, such as <code>walks forward</code>. You get a cycle without a seam, 0.7 to about 6 seconds long.</p>
+<p><strong>In place</strong>, next to it, takes the travel away, so the character stays on the spot for a game engine. It works for a single motion, too: a backflip lands where it took off. Height and spin stay.</p>
+<h3 id="change-what-is-there"><a href="#change-what-is-there">Change what is there</a></h3>
+<ul><li><strong>Redo Part:</strong> set the preview range (<kbd>Alt</kbd> <kbd>P</kbd>) over a clumsy moment, and only that part is made again.</li><li><strong>Mirror</strong> makes a copy with left and right swapped.</li><li><strong>Speed</strong> makes a copy at half to double speed. For jumps you choose what stays: the height, real gravity, or plain slow motion.</li><li><strong>Fit Timeline</strong> sets the scene's range to the result.</li></ul>
+<h2 id="layers"><a href="#layers">Layers</a></h2>
+<p>The <strong>Layers</strong> row switches each finishing touch on and off. The result on the screen changes right away.</p>
+<h3 id="physics"><a href="#physics">Physics</a></h3>
+<p>Jumps, flips and falls follow real gravity.</p>
+<figure class="loop"><video muted loop playsinline preload=metadata data-loop width="1278" height="626" src="../media/posefill-physics.mp4#t=0.1"></video><figcaption>Left off, right on</figcaption></figure>
+<h3 id="loose-parts"><a href="#loose-parts">Loose parts</a></h3>
+<p>Hair, skirts, tails, capes and ribbons swing with the body. <em>Looseness</em> makes them looser or tighter. They are found by the names of their bones, or by VRM spring bones.</p>
+<figure class="loop"><video muted loop playsinline preload=metadata data-loop width="1278" height="626" src="../media/posefill-loose.mp4#t=0.1"></video><figcaption>Left off, right on</figcaption></figure>
+<h3 id="collisions"><a href="#collisions">Collisions</a></h3>
+<p>Hands and arms stay outside the body, measured on your mesh.</p>
+<figure class="loop"><video muted loop playsinline preload=metadata data-loop width="1278" height="626" src="../media/posefill-collisions.mp4#t=0.1"></video><figcaption>Left off, right on</figcaption></figure>
+<h3 id="face-and-mouth"><a href="#face-and-mouth">Face and mouth</a></h3>
+<p>Blinks, eye movement and moods come from what you typed. The mouth has three settings: Auto, Talk and Closed. <strong>Talk</strong> follows a sound strip in the Video Sequencer, if there is one, otherwise the text. The face needs VRoid/VRM shapes or the jaw of a Rigify face.</p>
+<figure class="loop"><video muted loop playsinline preload=metadata data-loop width="1280" height="720" src="../media/posefill-talk.mp4#t=0.1"></video><figcaption>Talks, and looks at your camera</figcaption></figure>
+<h3 id="the-others"><a href="#the-others">The others</a></h3>
+<div class=table><table><thead><tr><th>Layer</th><th>What it does</th></tr></thead><tbody><tr><td>Feet planted</td><td>Feet on the ground do not slide.</td></tr><tr><td>Hands</td><td>Relaxed hands, fists, pointing, hands on hips.</td></tr><tr><td>Look at</td><td>Head and eyes follow an object or a character. Press <strong>Fit Again</strong> after moving the target.</td></tr></tbody></table></div>
+<h2 id="export"><a href="#export">Export</a></h2>
+<p><strong>Export FBX…</strong> writes the character with the motion you see, and if you like every saved motion, each as its own take. Choose <em>Unity</em> or <em>Unreal</em>. <em>Deform bones only</em> leaves the control bones out.</p>
+<h2 id="a-character-without-a-rig"><a href="#a-character-without-a-rig">A character without a rig</a></h2>
+<ol><li>Select the model's meshes. It should stand upright in a T or A pose.</li><li><strong>Place Joint Guides</strong> puts a marker on each joint.</li><li>Move the ones that are off (<kbd>G</kbd>). With <em>Mirror left to right</em> you only fix one side.</li><li><strong>Build Rig</strong> makes the skeleton and binds the mesh. You can animate right away.</li></ol>
+<h2 id="which-rigs-work"><a href="#which-rigs-work">Which rigs work</a></h2>
+<p>Mixamo, Unreal mannequin, Rigify and Auto-Rig Pro (IK or FK), VRoid and VRM, MakeHuman and MPFB, the bone names of Character Creator and Daz Genesis. Others are matched by the shape of the skeleton.</p>
+<p>Is a bone matched wrong? Fix it under <em>Bones matched</em> and press <strong>Save Bone Mapping</strong>. The next character with that rig is matched the same way.</p>
+<p>On Rigify and Auto-Rig Pro the motion is keyed on the FK controls. While a result is shown the limbs are on FK. <strong>Edit Keys</strong> puts your switches back.</p>
+<h2 id="memory-and-speed"><a href="#memory-and-speed">Memory and speed</a></h2>
+<p>The part that reads your text comes in several sizes. By itself PoseFill takes the one that fits the free memory of your graphics card. The motions match the text equally well in all of them.</p>
+<div class=table><table><thead><tr><th>Free on the card</th><th>Text part</th><th>Uses about</th></tr></thead><tbody><tr><td>17 GB</td><td>full</td><td>16 GB</td></tr><tr><td>10 GB</td><td>8-bit</td><td>9 GB</td></tr><tr><td>6.5 GB</td><td>4-bit</td><td>6 GB</td></tr><tr><td>less</td><td>runs on the processor</td><td>16 GB of normal memory, much slower</td></tr></tbody></table></div>
+<ul><li><strong>Text understanding runs on</strong>, in the preferences, lets you choose yourself.</li><li><strong>Free GPU Memory</strong> empties the card at once. After 15 idle minutes it happens by itself.</li><li>Fewer <em>Samples</em> is faster and needs less memory.</li><li>The same text again is faster: it has been read already.</li></ul>
+<h2 id="if-something-goes-wrong"><a href="#if-something-goes-wrong">If something goes wrong</a></h2>
+<div class=table><table><thead><tr><th>It says</th><th>Do this</th></tr></thead><tbody><tr><td><em>Not enough disk space</em></td><td>Make room, or set <em>Install location</em> to another drive.</td></tr><tr><td><em>Install failed … (see Log)</em></td><td>Mostly a dropped connection. Press Install again, it goes on where it stopped.</td></tr><tr><td><em>Your GPU ran out of memory</em></td><td>Close other programs that use the card, lower <em>Samples</em>, or set <em>Text understanding runs on</em> to CPU.</td></tr><tr><td><em>The AI engine is taking very long to start</em></td><td>Preferences &gt; <strong>Open Server Log</strong>, or press <strong>Restart AI Engine</strong>.</td></tr><tr><td><em>Another program uses the AI engine's port</em></td><td>Change <em>Port</em> in the preferences, then restart the engine.</td></tr><tr><td><em>Match the hips, legs and arms first</em></td><td>Open <em>Bones matched</em> and fill in what is missing.</td></tr><tr><td>Feet or hands look off</td><td>Look at <em>Bones matched</em>: mostly left and right are swapped, or a bone was missed.</td></tr></tbody></table></div>
+<p>Still stuck? Write to us from the page where you bought it, and attach <code>logs\install.log</code> from the engine's folder.</p>
+<h2 id="licenses"><a href="#licenses">Licenses</a></h2>
+<p>PoseFill AI is GPL-3.0-or-later. The engine comes from its official sources after you accept its licenses: NVIDIA Kimodo (Apache-2.0), the Kimodo-SOMA motion model (licensed by NVIDIA Corporation under the NVIDIA Open Model License), SOMA-X (Apache-2.0), LLM2Vec (MIT) and Meta Llama 3 8B Instruct (Meta Llama 3 Community License). Built with Meta Llama 3. The motions you make are yours, for commercial work, too.</p>
+<footer><a href="../glyph/">Next: Glyph</a></footer></main></div>
+<script src="../assets/site.js" data-up="../"></script>
+</body>
+</html>

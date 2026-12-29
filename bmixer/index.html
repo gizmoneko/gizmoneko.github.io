@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BMixer+ documentation, gizmoNeko</title>
+<meta name="description" content="Materials in layers, painted onto your model">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the text</a>
+<header class="bar"><a class="home" href="../"><img src="../assets/logo.svg" alt="" width="34" height="34">gizmoNeko <span>docs</span></a>
+<nav aria-label="Products"><a href="../posefill/">PoseFill AI</a><a href="../glyph/">Glyph</a><a href="../bmixer/" aria-current=page>BMixer+</a></nav>
+<div class="find"><input type="search" placeholder="Search" aria-label="Search the documentation" autocomplete="off"><div class="hits" hidden></div></div>
+<a class="shop" href="https://gizmoneko.gumroad.com">Shop</a></header>
+<div class="page bmixer">
+<nav class="toc" aria-label="On this page"><details open><summary>On this page</summary><ol><li class="l2"><a href="#start-here">Start here</a></li><li class="l3"><a href="#install">Install</a></li><li class="l2"><a href="#set-up-the-library">Set up the library</a></li><li class="l2"><a href="#your-first-material">Your first material</a></li><li class="l2"><a href="#the-buttons-on-top">The buttons on top</a></li><li class="l2"><a href="#real-height">Real height</a></li><li class="l2"><a href="#layers">Layers</a></li><li class="l3"><a href="#texture-maps">Texture maps</a></li><li class="l3"><a href="#finer-settings">Finer settings</a></li><li class="l2"><a href="#paint-a-layer-on">Paint a layer on</a></li><li class="l2"><a href="#let-a-mask-decide">Let a mask decide</a></li><li class="l3"><a href="#only-from-above-only-from-one-side">Only from above, only from one side</a></li><li class="l3"><a href="#only-over-certain-layers">Only over certain layers</a></li><li class="l2"><a href="#place-and-blend">Place and blend</a></li><li class="l2"><a href="#no-repeating-pattern">No repeating pattern</a></li><li class="l2"><a href="#decals">Decals</a></li><li class="l2"><a href="#bake-it">Bake it</a></li><li class="l2"><a href="#watch-it-on-real-models">Watch it on real models</a></li><li class="l2"><a href="#if-something-goes-wrong">If something goes wrong</a></li></ol></details></nav>
+<main id="main"><div class="title"><h1>BMixer+</h1><p>Materials in layers, painted onto your model</p><p class="needs">Blender 4.3 to 5.0 · Cycles and Eevee</p></div>
+<h2 id="start-here"><a href="#start-here">Start here</a></h2>
+<p>BMixer stacks materials on top of each other. Each layer wraps around the model by itself, and a mask or your brush decides where it shows.</p>
+<figure class="loop"><video muted loop playsinline preload=metadata data-loop width="674" height="498" src="../media/bmixer-mix.mp4#t=0.1"></video><figcaption>One material over another</figcaption></figure>
+<h3 id="install"><a href="#install">Install</a></h3>
+<ol><li>In Blender open <strong>Edit &gt; Preferences &gt; Add-ons</strong>. In the menu at the top right choose <strong>Install from Disk…</strong> and pick the zip. Don't unpack it.</li><li>In the 3D Viewport press <kbd>N</kbd> and open the <strong>B-Series</strong> tab.</li></ol>
+<figure class="tube"><a href="https://www.youtube.com/watch?v=7vSr9Vts-RY" data-tube="7vSr9Vts-RY"><img src="https://i.ytimg.com/vi/7vSr9Vts-RY/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i></i></a><figcaption>The full tutorial<span>1:23:30</span></figcaption></figure>
+<p>Every chapter below has a button that opens this film at the right moment.</p>
+<h2 id="set-up-the-library"><a href="#set-up-the-library">Set up the library</a></h2>
+<p class="watch"><a href="https://www.youtube.com/watch?v=7vSr9Vts-RY&t=37s">Watch this part <span>0:37</span></a></p>
+<p>A library is an ordinary folder on your disk with one folder in it for each material. Keep it where you like.</p>
+<ol><li>Open the <strong>PBR Library</strong> box at the bottom of the panel.</li><li>Press <code>+</code> and choose the folder that holds your material folders.</li><li>Press the round arrow whenever you added materials.</li></ol>
+<p>Your own materials work, too, if the pictures are named the usual way:</p>
+<div class=table><table><thead><tr><th>Channel</th><th>One of these words in the file name</th></tr></thead><tbody><tr><td>Base color</td><td>color, albedo, diffuse, basecolor</td></tr><tr><td>Normal</td><td>normal, nrm, normalgl</td></tr><tr><td>Roughness</td><td>roughness, rough</td></tr><tr><td>Metal</td><td>metallic, metalness, metal</td></tr><tr><td>Height</td><td>displacement, disp, height</td></tr><tr><td>Occlusion</td><td>ao, occlusion</td></tr><tr><td>Glow</td><td>emission, emissive</td></tr><tr><td>Transparency</td><td>alpha, opacity, mask</td></tr></tbody></table></div>
+<h2 id="your-first-material"><a href="#your-first-material">Your first material</a></h2>
+<ol><li>Select your object and press <strong>Create BMixer Material</strong>.</li><li>Say whether the mesh has good UVs. With <strong>No</strong>, BMixer makes some and wraps the textures around the model by itself.</li><li>Pick a material in the library. It goes to the layer that is active.</li><li>Press <code>+</code> in <strong>Texture Layers</strong> for the next one.</li></ol>
+<figure class="tube"><a href="https://www.youtube.com/watch?v=iZi5c0x7ZJo" data-tube="iZi5c0x7ZJo"><img src="https://i.ytimg.com/vi/iZi5c0x7ZJo/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i></i></a><figcaption>An axe from grey to finished<span>4:33</span></figcaption></figure>
+<h2 id="the-buttons-on-top"><a href="#the-buttons-on-top">The buttons on top</a></h2>
+<p class="watch"><a href="https://www.youtube.com/watch?v=7vSr9Vts-RY&t=177s">Watch this part <span>2:57</span></a></p>
+<div class=table><table><thead><tr><th>Button</th><th>What it does</th></tr></thead><tbody><tr><td><strong>Sync Real Time</strong></td><td>Every change shows at once. On a heavy material switch it off and press <strong>Apply Changes</strong> when you are ready.</td></tr><tr><td><strong>Rebuild Material</strong></td><td>Builds all nodes anew. Try this first if something looks odd.</td></tr><tr><td><strong>Clean Orphaned Nodes</strong></td><td>Removes nodes that nothing uses.</td></tr></tbody></table></div>
+<h2 id="real-height"><a href="#real-height">Real height</a></h2>
+<p class="watch"><a href="https://www.youtube.com/watch?v=7vSr9Vts-RY&t=309s">Watch this part <span>5:09</span></a></p>
+<p>Under <strong>Global Settings &gt; Displacement Settings</strong> the height maps push the surface out.</p>
+<ul><li><strong>Scale:</strong> 0.10 to 0.35 is a good start.</li><li><strong>Enable Subdivision</strong> gives the mesh the points it needs. <em>Modifier</em> can be undone. <em>Mesh</em> changes the model for good.</li></ul>
+<h2 id="layers"><a href="#layers">Layers</a></h2>
+<p class="watch"><a href="https://www.youtube.com/watch?v=7vSr9Vts-RY&t=376s">Watch this part <span>6:16</span></a></p>
+<p>The list works like in a picture editor: the layer above covers the one below. Add, remove, copy and move them with the buttons beside the list. The eye hides a layer.</p>
+<h3 id="texture-maps"><a href="#texture-maps">Texture maps</a></h3>
+<p class="watch"><a href="https://www.youtube.com/watch?v=7vSr9Vts-RY&t=414s">Watch this part <span>6:54</span></a></p>
+<ul><li><strong>Triplanar or UV.</strong> Triplanar wraps the texture around without a UV map. UV uses your own.</li><li><strong>Auto-Assign PBRs</strong> fills all channels from one folder.</li><li><strong>Strength</strong> sets how strongly each channel counts.</li><li><strong>Use Plain Color</strong> replaces the picture with a color or a gradient.</li><li><strong>Use Tint</strong> colors the whole texture. <strong>Use Layered Tint</strong> changes one color in it into another, as often as you like.</li><li><strong>Has Emission</strong> makes it glow, everywhere or only where a certain color is.</li><li><strong>Make Glassy</strong> turns the layer into glass.</li></ul>
+<h3 id="finer-settings"><a href="#finer-settings">Finer settings</a></h3>
+<p class="watch"><a href="https://www.youtube.com/watch?v=7vSr9Vts-RY&t=794s">Watch this part <span>13:14</span></a></p>
+<p><strong>Detailed Parameters</strong> holds what a layer can do beyond that: light under the skin, sheen for cloth, a clear coat, glass, and fixed values for color, roughness and metal.</p>
+<h2 id="paint-a-layer-on"><a href="#paint-a-layer-on">Paint a layer on</a></h2>
+<p class="watch"><a href="https://www.youtube.com/watch?v=7vSr9Vts-RY&t=1232s">Watch this part <span>20:32</span></a></p>
+<p>From the second layer on there is a <strong>Brush Mode</strong>. The layer shows only where you paint.</p>
+<figure class="loop"><video muted loop playsinline preload=metadata data-loop width="840" height="630" src="../media/bmixer-paint.mp4#t=0.1"></video><figcaption>The material goes where the brush goes</figcaption></figure>
+<ol><li>Open <strong>Brush Mode</strong> and tick <strong>Enable Brush Mode</strong>.</li><li>Choose a resolution and press <strong>Start Painting</strong>.</li><li>Press <strong>Stop Painting</strong> when you are done. The cross beside it clears the layer.</li></ol>
+<h2 id="let-a-mask-decide"><a href="#let-a-mask-decide">Let a mask decide</a></h2>
+<p class="watch"><a href="https://www.youtube.com/watch?v=7vSr9Vts-RY&t=1969s">Watch this part <span>32:49</span></a></p>
+<p><strong>Layer Mask</strong> spreads a layer by a pattern instead of by hand: noise, cells, lines, or only the edges of the model. <em>Threshold</em> sets how much is covered, <em>Smoothness</em> how soft the border is, <em>Seed</em> rolls the dice again.</p>
+<h3 id="only-from-above-only-from-one-side"><a href="#only-from-above-only-from-one-side">Only from above, only from one side</a></h3>
+<p class="watch"><a href="https://www.youtube.com/watch?v=7vSr9Vts-RY&t=3199s">Watch this part <span>53:19</span></a></p>
+<p><strong>Axis Mask</strong> limits a layer to one direction: snow on top, mud below, dust on one side.</p>
+<h3 id="only-over-certain-layers"><a href="#only-over-certain-layers">Only over certain layers</a></h3>
+<p class="watch"><a href="https://www.youtube.com/watch?v=7vSr9Vts-RY&t=3017s">Watch this part <span>50:17</span></a></p>
+<p><strong>Selective Blending</strong> lets a layer lie over the layers you name and leave the others alone. It appears from the third layer on.</p>
+<h2 id="place-and-blend"><a href="#place-and-blend">Place and blend</a></h2>
+<p class="watch"><a href="https://www.youtube.com/watch?v=7vSr9Vts-RY&t=1393s">Watch this part <span>23:13</span></a></p>
+<p><strong>Transform</strong> moves, turns and scales the texture of one layer. <strong>Face Blending</strong> sets how the sides melt into each other:</p>
+<ul><li>round models: a power of about 1 to 3</li><li>models with flat sides: over 100</li></ul>
+<p class="watch"><a href="https://www.youtube.com/watch?v=7vSr9Vts-RY&t=1436s">Watch this part <span>23:56</span></a></p>
+<h2 id="no-repeating-pattern"><a href="#no-repeating-pattern">No repeating pattern</a></h2>
+<p class="watch"><a href="https://www.youtube.com/watch?v=7vSr9Vts-RY&t=3503s">Watch this part <span>58:23</span></a></p>
+<p><strong>Anti-Tiling</strong> has two switches. <strong>Voronoi Rotation</strong> turns the tiles at random. <strong>Color Variation</strong> makes some spots darker than others. Use both on large surfaces.</p>
+<h2 id="decals"><a href="#decals">Decals</a></h2>
+<p class="watch"><a href="https://www.youtube.com/watch?v=7vSr9Vts-RY&t=4282s">Watch this part <span>1:11:22</span></a></p>
+<p>Stickers, letters and scratches as a picture on the surface. Press <code>+</code> in <strong>Decals</strong> and choose a picture. You move it like any other object.</p>
+<ul><li><strong>Flip</strong> and <strong>Mirror</strong> in three directions</li><li><strong>Tint</strong> and <strong>Keyed Emission</strong> for color and glow</li><li><strong>Edge Wear</strong> rubs the border off</li><li><strong>Fix Aspect Ratio</strong> if the picture looks squashed</li></ul>
+<h2 id="bake-it"><a href="#bake-it">Bake it</a></h2>
+<p class="watch"><a href="https://www.youtube.com/watch?v=7vSr9Vts-RY&t=3651s">Watch this part <span>1:00:51</span></a></p>
+<p><strong>Intelligent Bake</strong> turns all layers into one set of textures, for a game engine or another program.</p>
+<ol><li>Choose the maps you need and their resolution.</li><li>Leave <em>Displacement and Bump</em> on the recommended setting.</li><li>Set the <strong>Export Path</strong> and the format.</li><li>Tick the copy under <strong>After Baking</strong>, and you get your object once more with one simple material.</li><li>Press <strong>Bake BMixer Material</strong>.</li></ol>
+<p>Baking takes a while, and Blender does not answer meanwhile. That is normal. Save your file before.</p>
+<p>Decals can go in, too: tick <strong>Bake Decals</strong>.</p>
+<p class="watch"><a href="https://www.youtube.com/watch?v=7vSr9Vts-RY&t=4762s">Watch this part <span>1:19:22</span></a></p>
+<h2 id="watch-it-on-real-models"><a href="#watch-it-on-real-models">Watch it on real models</a></h2>
+<div class="tubes"><figure class="tube"><a href="https://www.youtube.com/watch?v=zQpZDsEliXw" data-tube="zQpZDsEliXw"><img src="https://i.ytimg.com/vi/zQpZDsEliXw/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i></i></a><figcaption>Texturing a whole car<span>31:39</span></figcaption></figure><figure class="tube"><a href="https://www.youtube.com/watch?v=RxM2FyrEJhU" data-tube="RxM2FyrEJhU"><img src="https://i.ytimg.com/vi/RxM2FyrEJhU/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i></i></a><figcaption>Texturing an anime girl<span>17:23</span></figcaption></figure><figure class="tube"><a href="https://www.youtube.com/watch?v=JnLSaHyK-Vo" data-tube="JnLSaHyK-Vo"><img src="https://i.ytimg.com/vi/JnLSaHyK-Vo/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i></i></a><figcaption>Texturing WALL-E, a timelapse<span>6:48</span></figcaption></figure></div>
+<h2 id="if-something-goes-wrong"><a href="#if-something-goes-wrong">If something goes wrong</a></h2>
+<div class=table><table><thead><tr><th>You see</th><th>Do this</th></tr></thead><tbody><tr><td>Something looks odd after many changes</td><td><strong>Rebuild Material</strong></td></tr><tr><td>Changes do not show</td><td>Is <strong>Sync Real Time</strong> off? Then press <strong>Apply Changes</strong>.</td></tr><tr><td>Blender got slow</td><td>Switch <strong>Sync Real Time</strong> off, lower the subdivision, hide layers you don't need.</td></tr><tr><td>The library is empty</td><td>Press the round arrow. The folder you chose must hold <em>folders</em> of materials, not the pictures themselves.</td></tr><tr><td>The texture is stretched</td><td>Set the layer to <strong>Triplanar</strong>, or unwrap the model again.</td></tr><tr><td>Baked textures have dark spots</td><td>Tick <strong>Use Smart UV Project for Baking</strong>, and use more samples.</td></tr></tbody></table></div>
+<p>Still stuck? Write to us from the page where you bought it. Say which Blender version you use and what you did just before.</p>
+<footer><a href="../posefill/">Next: PoseFill AI</a></footer></main></div>
+<script src="../assets/site.js" data-up="../"></script>
+</body>
+</html>

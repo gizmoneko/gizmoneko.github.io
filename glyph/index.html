@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glyph documentation, gizmoNeko</title>
+<meta name="description" content="Every sculpt brush on one wheel, right under your pen">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the text</a>
+<header class="bar"><a class="home" href="../"><img src="../assets/logo.svg" alt="" width="34" height="34">gizmoNeko <span>docs</span></a>
+<nav aria-label="Products"><a href="../posefill/">PoseFill AI</a><a href="../glyph/" aria-current=page>Glyph</a><a href="../bmixer/">BMixer+</a></nav>
+<div class="find"><input type="search" placeholder="Search" aria-label="Search the documentation" autocomplete="off"><div class="hits" hidden></div></div>
+<a class="shop" href="https://gizmoneko.gumroad.com">Shop</a></header>
+<div class="page glyph">
+<nav class="toc" aria-label="On this page"><details open><summary>On this page</summary><ol><li class="l2"><a href="#start-here">Start here</a></li><li class="l3"><a href="#install">Install</a></li><li class="l2"><a href="#use-the-wheel">Use the wheel</a></li><li class="l3"><a href="#another-key-another-way">Another key, another way</a></li><li class="l2"><a href="#size-and-strength">Size and strength</a></li><li class="l2"><a href="#remesh-with-a-swipe">Remesh with a swipe</a></li><li class="l2"><a href="#put-on-it-what-you-need">Put on it what you need</a></li><li class="l3"><a href="#more-room">More room</a></li><li class="l2"><a href="#make-it-yours">Make it yours</a></li><li class="l2"><a href="#presets">Presets</a></li><li class="l2"><a href="#your-own-brushes">Your own brushes</a></li><li class="l3"><a href="#with-their-own-icons">With their own icons</a></li><li class="l3"><a href="#your-own-commands">Your own commands</a></li><li class="l2"><a href="#colors-for-texture-painting">Colors for texture painting</a></li><li class="l2"><a href="#update">Update</a></li><li class="l2"><a href="#if-something-goes-wrong">If something goes wrong</a></li><li class="l3"><a href="#the-wheel-does-not-open">The wheel does not open</a></li><li class="l3"><a href="#words-are-missing-or-look-like-boxes">Words are missing or look like boxes</a></li><li class="l3"><a href="#an-icon-shows-not-found">An icon shows "not found"</a></li><li class="l3"><a href="#the-brush-circle-is-gone">The brush circle is gone</a></li><li class="l3"><a href="#pillow-library-not-found">"Pillow library not found"</a></li><li class="l3"><a href="#still-stuck">Still stuck?</a></li></ol></details></nav>
+<main id="main"><div class="title"><h1>Glyph</h1><p>Every sculpt brush on one wheel, right under your pen</p><p class="needs">Blender 4.5 to 5.3 · Windows, macOS and Linux</p></div>
+<h2 id="start-here"><a href="#start-here">Start here</a></h2>
+<p>Hold a key, pick, go on sculpting. The wheel opens where your pen is and holds whatever you put on it.</p>
+<figure class="loop"><video muted loop playsinline preload=metadata data-loop width="1280" height="720" src="../media/glyph-pick.mp4#t=0.1"></video><figcaption>Hold Space, click, let go: the brush is in your hand</figcaption></figure>
+<h3 id="install"><a href="#install">Install</a></h3>
+<ol><li>In Blender open <strong>Edit &gt; Preferences &gt; Get Extensions</strong>. In the menu at the top right choose <strong>Install from Disk…</strong> and pick the zip. Don't unpack it.</li><li>Select a mesh, go to <strong>Sculpt Mode</strong> and hold <kbd>Space</kbd>. There it is.</li><li>All settings are in the sidebar: press <kbd>N</kbd> and open the <strong>Glyph</strong> tab.</li></ol>
+<figure class="tube"><a href="https://www.youtube.com/watch?v=IhO-aU512NE" data-tube="IhO-aU512NE"><img src="https://i.ytimg.com/vi/IhO-aU512NE/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i></i></a><figcaption>All of it, step by step<span>20:53</span></figcaption></figure>
+<ol class="chapters"><li><a href="https://www.youtube.com/watch?v=IhO-aU512NE&t=44s" data-at="IhO-aU512NE"><b>0:44</b>Preferences</a></li><li><a href="https://www.youtube.com/watch?v=IhO-aU512NE&t=435s" data-at="IhO-aU512NE"><b>7:15</b>Wheel settings</a></li><li><a href="https://www.youtube.com/watch?v=IhO-aU512NE&t=667s" data-at="IhO-aU512NE"><b>11:07</b>Presets</a></li><li><a href="https://www.youtube.com/watch?v=IhO-aU512NE&t=837s" data-at="IhO-aU512NE"><b>13:57</b>Your own brushes</a></li></ol>
+<h2 id="use-the-wheel"><a href="#use-the-wheel">Use the wheel</a></h2>
+<ol><li>Hold <kbd>Space</kbd>. The wheel opens where your pen is.</li><li>Click a brush. Its name stands in the middle.</li><li>Let go of <kbd>Space</kbd>, and the wheel is gone.</li></ol>
+<h3 id="another-key-another-way"><a href="#another-key-another-way">Another key, another way</a></h3>
+<p>At the top of the <strong>Glyph</strong> tab:</p>
+<ul><li><strong>Activation Hotkey:</strong> another key instead of <kbd>Space</kbd>. It counts from that moment on.</li><li><strong>Activation Mode:</strong> <em>Hold &amp; Release</em> is how it comes: the wheel stays as long as you hold the key. With <em>Toggle</em> one press opens it, and the next press or a click beside it closes it.</li></ul>
+<p>Even quicker: under <strong>Preferences &gt; Hover &amp; Selection</strong> switch on <strong>Hover Select Brushes</strong>. Then pointing is enough, without a click. <strong>Close on Mouse Out</strong> closes the wheel when you leave it.</p>
+<h2 id="size-and-strength"><a href="#size-and-strength">Size and strength</a></h2>
+<p>With the wheel open, press on its middle and drag.</p>
+<figure class="loop"><video muted loop playsinline preload=metadata data-loop width="1280" height="720" src="../media/glyph-size.mp4#t=0.1"></video><figcaption>Up and down is the size, left and right the strength</figcaption></figure>
+<p>If you would rather have it the other way round, change it under <strong>Preferences &gt; Size &amp; Strength Preview</strong>. The speed of both can be set there, too.</p>
+<h2 id="remesh-with-a-swipe"><a href="#remesh-with-a-swipe">Remesh with a swipe</a></h2>
+<p>Press on the remesh icon and drag up or down. The grid shows how fine it will be, and how many points that makes. Let go, and it is done.</p>
+<figure class="loop"><video muted loop playsinline preload=metadata data-loop width="1280" height="720" src="../media/glyph-remesh.mp4#t=0.1"></video><figcaption>The number turns yellow above a million points, red above ten</figcaption></figure>
+<ul><li><strong>Remesh Behavior</strong> in the preferences: Glyph's gesture, or Blender's own box.</li><li><strong>2D or 3D:</strong> the grid in the middle of the screen, or on the model itself.</li><li><strong>Min Limit</strong> and <strong>Max Limit</strong> keep you from freezing Blender by accident.</li></ul>
+<h2 id="put-on-it-what-you-need"><a href="#put-on-it-what-you-need">Put on it what you need</a></h2>
+<p>Open the wheel, keep <kbd>Space</kbd> down and click the small gear below the middle. Now it can be changed. For more than one or two changes set <strong>Activation Mode</strong> to <em>Toggle</em> first, then you need not hold the key.</p>
+<figure class="loop"><video muted loop playsinline preload=metadata data-loop width="1280" height="720" src="../media/glyph-arrange.mp4#t=0.1"></video><figcaption>Move, remove, add</figcaption></figure>
+<ul><li><strong>Move:</strong> click an icon, then click where it should go. The two change places.</li><li><strong>Remove:</strong> click the small cross on an icon.</li><li><strong>Add:</strong> click an empty place and choose from the list.</li></ul>
+<p>Click the gear again when you are done. To keep the wheel for next time, save it as a preset.</p>
+<h3 id="more-room"><a href="#more-room">More room</a></h3>
+<p>Under <strong>Wheel Settings</strong> choose one to four rings with <strong>Stacks</strong>, and 2 to 32 places for each with <strong>Slices</strong>.</p>
+<figure class="loop"><video muted loop playsinline preload=metadata data-loop width="1280" height="720" src="../media/glyph-rings.mp4#t=0.1"></video><figcaption>One ring or four</figcaption></figure>
+<p>To put the brush you hold on a place, open its <strong>Stack</strong> in the same box and press the button beside that place.</p>
+<h2 id="make-it-yours"><a href="#make-it-yours">Make it yours</a></h2>
+<figure class="loop"><video muted loop playsinline preload=metadata data-loop width="1280" height="720" src="../media/glyph-looks.mp4#t=0.1"></video><figcaption>The same wheel, dressed differently</figcaption></figure>
+<ul><li><strong>Randomize!</strong> under <strong>Preferences</strong> rolls a new look. The gear beside it holds back what should stay, such as your colors.</li><li><strong>Colors, lines, icons</strong> can all be set by hand, right below.</li><li><strong>A picture behind it:</strong> press <strong>Add Background</strong> under <strong>Presets</strong>, choose it in the list, and set how strong it is under <strong>Preferences &gt; Background Image</strong>.</li></ul>
+<h2 id="presets"><a href="#presets">Presets</a></h2>
+<p>A preset holds everything: brushes, rings, colors and the key.</p>
+<ol><li>Open <strong>Presets</strong> in the Glyph tab and press <strong>Save New</strong>.</li><li>To get it back, select it and press <strong>Load</strong>.</li><li><strong>Set Startup Preset</strong> picks the one that is there whenever Blender opens.</li></ol>
+<p><strong>Import</strong> and the arrow beside a preset bring presets in and out as files, for a second computer or a friend.</p>
+<p><strong>Reset to Addon Default</strong> puts the wheel back as it came. Your saved presets stay.</p>
+<h2 id="your-own-brushes"><a href="#your-own-brushes">Your own brushes</a></h2>
+<ol><li>In Blender's preferences, under <strong>File Paths &gt; Asset Libraries</strong>, add the folder with your brushes.</li><li>Pick one of your brushes in Sculpt Mode.</li><li>Under <strong>Wheel Settings</strong> open a <strong>Stack</strong> and press the button beside a place. It takes the brush you hold.</li></ol>
+<h3 id="with-their-own-icons"><a href="#with-their-own-icons">With their own icons</a></h3>
+<p>Open <strong>Custom Brushes</strong> in the Glyph tab. <strong>Find Automatically</strong> looks for the pictures in your asset libraries. <strong>Add Custom</strong> takes single ones.</p>
+<p>Glyph finds them by name, so a picture must be called like its brush. <strong>Rename Auto</strong> does that for you where it can.</p>
+<figure class="tube"><a href="https://www.youtube.com/watch?v=__axa7m6DZw" data-tube="__axa7m6DZw"><img src="https://i.ytimg.com/vi/__axa7m6DZw/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i></i></a><figcaption>Icons for your own brushes<span>2:34</span></figcaption></figure>
+<h3 id="your-own-commands"><a href="#your-own-commands">Your own commands</a></h3>
+<p>Anything Blender can do fits on the wheel. Open <strong>Custom Operators</strong>, press <strong>Add New Operator</strong>, paste the Python command and give it an icon. From then on it is in the list for empty places.</p>
+<h2 id="colors-for-texture-painting"><a href="#colors-for-texture-painting">Colors for texture painting</a></h2>
+<p>In <strong>Texture Paint</strong> the same key opens a color menu.</p>
+<figure class="loop"><video muted loop playsinline preload=metadata data-loop width="1280" height="720" src="../media/glyph-paint.mp4#t=0.1"></video><figcaption>Pick a color, paint on</figcaption></figure>
+<ul><li>The square is the color, the bar above it the hue, the bars on the left brightness and strength.</li><li>The row on top keeps the last ten colors.</li><li>Click an empty box on the right to keep a color there. <strong>Save</strong> stores the whole set under a name, <strong>Manage</strong> brings it back.</li><li>Too small or too large? <strong>Edit &gt; Preferences &gt; Add-ons &gt; Glyph</strong>.</li></ul>
+<h2 id="update"><a href="#update">Update</a></h2>
+<p>Glyph looks for a new version by itself when Blender starts, once a day at most. If there is one, a red line at the top of the <strong>Glyph</strong> tab says so.</p>
+<p>To look right away, open <strong>Edit &gt; Preferences &gt; Add-ons &gt; Glyph</strong> and press <strong>Check for Updates</strong>. What is new stands there, too. If you would rather not have it look by itself, switch off <strong>Auto Check Updates</strong> in the same place.</p>
+<p>Remove the old version, restart Blender, then install the new zip. Your settings and presets stay.</p>
+<h2 id="if-something-goes-wrong"><a href="#if-something-goes-wrong">If something goes wrong</a></h2>
+<h3 id="the-wheel-does-not-open"><a href="#the-wheel-does-not-open">The wheel does not open</a></h3>
+<ol><li>Are you in <strong>Sculpt Mode</strong>, with the mouse over the 3D view?</li><li>Is the key in the <strong>Glyph</strong> tab the one you press?</li><li>Does something else use that key? Search for it under <strong>Edit &gt; Preferences &gt; Keymap</strong>.</li><li>Restart Blender. Still nothing: switch the add-on off and on again.</li></ol>
+<h3 id="words-are-missing-or-look-like-boxes"><a href="#words-are-missing-or-look-like-boxes">Words are missing or look like boxes</a></h3>
+<p>This happens after changing Blender's theme. Switch the add-on off and on again, or restart Blender. If only some words are gone, a color may be the reason: <strong>Reset to Addon Default</strong> shows it.</p>
+<h3 id="an-icon-shows-not-found"><a href="#an-icon-shows-not-found">An icon shows "not found"</a></h3>
+<p>Press <strong>Refresh</strong> under <strong>Custom Brushes</strong>. The picture's name must be the brush's name.</p>
+<h3 id="the-brush-circle-is-gone"><a href="#the-brush-circle-is-gone">The brush circle is gone</a></h3>
+<p>Open and close the wheel once. It puts the circle back every time it closes.</p>
+<h3 id="pillow-library-not-found"><a href="#pillow-library-not-found">"Pillow library not found"</a></h3>
+<p>Your Blender lacks a part that Glyph needs for pictures. Press <strong>Try to Install Pillow</strong> in the same window. It needs the internet once.</p>
+<h3 id="still-stuck"><a href="#still-stuck">Still stuck?</a></h3>
+<p>Come to the <a href="https://discord.gg/3aKDV4vJkz">Discord</a> or write from the page where you bought it. Say which Blender version and system you use, and what you did just before.</p>
+<footer><a href="../bmixer/">Next: BMixer+</a></footer></main></div>
+<script src="../assets/site.js" data-up="../"></script>
+</body>
+</html>
