@@ -171,7 +171,6 @@ Decals can go in, too: tick **Bake Decals**.
 
 ## Watch it on real models
 
-!youtube zQpZDsEliXw | Texturing a whole car | 31:39
 !youtube RxM2FyrEJhU | Texturing an anime girl | 17:23
 !youtube JnLSaHyK-Vo | Texturing WALL-E, a timelapse | 6:48
 
