@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UVanish documentation, gizmoNeko</title>
+<meta name="description" content="Paint 3D models in Blender without UVs">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the text</a>
+<header class="bar"><a class="home" href="../"><img src="../assets/logo.svg" alt="" width="34" height="34">gizmoNeko <span>docs</span></a>
+<nav aria-label="Products"><a href="../uvanish/" aria-current=page>UVanish</a><a href="../posefill/">PoseFill AI</a><a href="../glyph/">Glyph</a><a href="../anime-hair-studio/">Anime Hair Studio</a><a href="../tilesnap/">TileSnap</a><a href="../celtrace/">CelTrace</a><a href="../bmixer/">BMixer+</a><a href="../barray/">BArray</a><a href="../bref/">BRef</a><a href="../world-generator/">World Generator</a></nav>
+<div class="find"><input type="search" placeholder="Search" aria-label="Search the documentation" autocomplete="off"><div class="hits" hidden></div></div>
+<a class="shop" href="https://gizmoneko.gumroad.com">Shop</a></header>
+<div class="page uvanish">
+<nav class="toc" aria-label="On this page"><details open><summary>On this page</summary><ol><li class="l2"><a href="#start-here">Start here</a></li><li class="l3"><a href="#install">Install</a></li><li class="l3"><a href="#your-first-strokes">Your first strokes</a></li><li class="l2"><a href="#mouse-and-keys">Mouse and keys</a></li><li class="l2"><a href="#the-bar">The bar</a></li><li class="l2"><a href="#brushes">Brushes</a></li><li class="l3"><a href="#mixing-colors">Mixing colors</a></li><li class="l3"><a href="#on-the-surface-or-on-the-screen">On the surface or on the screen</a></li><li class="l3"><a href="#make-your-own">Make your own</a></li><li class="l2"><a href="#pen-tablet">Pen tablet</a></li><li class="l2"><a href="#fine-detail">Fine detail</a></li><li class="l2"><a href="#the-tools">The tools</a></li><li class="l3"><a href="#fill">Fill</a></li><li class="l3"><a href="#gradient">Gradient</a></li><li class="l3"><a href="#spray">Spray</a></li><li class="l3"><a href="#straight-lines-and-curves">Straight lines and curves</a></li><li class="l3"><a href="#mirror">Mirror</a></li><li class="l3"><a href="#select">Select</a></li><li class="l3"><a href="#stickers">Stickers</a></li><li class="l3"><a href="#smudge-blur-and-clone">Smudge, blur and clone</a></li><li class="l2"><a href="#more-than-color">More than color</a></li><li class="l2"><a href="#layers">Layers</a></li><li class="l3"><a href="#masks">Masks</a></li><li class="l3"><a href="#edge-wear-chips-dirt-and-rust">Edge wear, chips, dirt and rust</a></li><li class="l3"><a href="#adjust-colors">Adjust Colors</a></li><li class="l2"><a href="#edit-in-2d">Edit in 2D</a></li><li class="l2"><a href="#any-model">Any model</a></li><li class="l3"><a href="#with-textures-already">With textures already</a></li><li class="l3"><a href="#sculpts-scans-and-generated-models">Sculpts, scans and generated models</a></li><li class="l3"><a href="#change-the-mesh-later">Change the mesh later</a></li><li class="l2"><a href="#export">Export</a></li><li class="l2"><a href="#if-something-goes-wrong">If something goes wrong</a></li><li class="l2"><a href="#good-to-know">Good to know</a></li></ol></details></nav>
+<main id="main"><div class="title"><h1>UVanish</h1><p>Paint 3D models in Blender without UVs</p><p class="needs">Blender 4.5 or newer · Windows, macOS or Linux · a mouse or a pen tablet</p></div>
+<h2 id="start-here"><a href="#start-here">Start here</a></h2>
+<p>You paint straight onto the model. There is nothing to unwrap before, and the export gives you a model with ordinary UVs and textures.</p>
+<figure class="film"><video controls preload=metadata width="1280" height="720" poster="../media/uvanish-tour.jpg" src="../media/uvanish-tour.mp4"></video><figcaption><p>The whole tour with voice, feature by feature</p></figcaption></figure>
+<h3 id="install"><a href="#install">Install</a></h3>
+<ol><li>In Blender open <strong>Edit &gt; Preferences &gt; Add-ons</strong>. In the menu at the top right choose <strong>Install from Disk…</strong> and pick <code>uvanish-1.11.0.zip</code>. Don't unpack it.</li><li>Make sure that <strong>UVanish</strong> is switched on.</li></ol>
+<h3 id="your-first-strokes"><a href="#your-first-strokes">Your first strokes</a></h3>
+<ol><li>Select a mesh in <em>Object Mode</em>.</li><li>Press <kbd>N</kbd> in the 3D view, open the <strong>UVanish</strong> tab and choose <strong>Start Painting</strong>.</li><li>Paint with the left mouse button or a pen. The paint goes onto <em>Layer 1</em>. What the model looked like before stays untouched below it.</li><li><kbd>Tab</kbd> leaves the paint mode. Save the .blend file: it keeps the paint and its layers.</li></ol>
+<figure class="loop"><video muted loop playsinline preload=metadata data-loop width="1280" height="656" src="../media/uvanish-start.mp4#t=0.1"></video><figcaption><p>Open the tab, press the button, paint</p></figcaption></figure>
+<aside>The full manual is part of the add-on: click the question mark in the panel. This page shows what each feature looks like.</aside>
+<h2 id="mouse-and-keys"><a href="#mouse-and-keys">Mouse and keys</a></h2>
+<div class=table><table><thead><tr><th>Key</th><th>What it does</th></tr></thead><tbody><tr><td>Left mouse button</td><td>Paint. With <kbd>Ctrl</kbd> the second color, with <kbd>Shift</kbd> a straight line from the last stroke</td></tr><tr><td>Right mouse button</td><td>Color wheel</td></tr><tr><td><kbd>Space</kbd></td><td>All brushes and blend modes</td></tr><tr><td><kbd>F</kbd></td><td>Size: move the mouse, then click</td></tr><tr><td><kbd>Shift</kbd> <kbd>F</kbd></td><td>Strength, for the spray its flow</td></tr><tr><td><kbd>S</kbd></td><td>Pick the color under the mouse</td></tr><tr><td><kbd>X</kbd></td><td>Swap the two colors</td></tr><tr><td><kbd>E</kbd> <kbd>B</kbd> <kbd>G</kbd></td><td>Eraser, blur, fill. The same key goes back to the brush</td></tr><tr><td><kbd>P</kbd> <kbd>D</kbd></td><td>Spray, sticker</td></tr><tr><td><kbd>L</kbd></td><td>Light on or off</td></tr><tr><td><kbd>Ctrl</kbd> <kbd>Z</kbd></td><td>Undo. With <kbd>Shift</kbd>: redo</td></tr><tr><td><kbd>Ctrl</kbd> <kbd>D</kbd></td><td>Drop the selection</td></tr><tr><td><kbd>Ctrl</kbd> <kbd>I</kbd></td><td>Turn the selection around</td></tr><tr><td><kbd>Alt</kbd> click</td><td>Go on with another prepared mesh</td></tr><tr><td><kbd>Alt</kbd> <kbd>H</kbd></td><td>Hide or show the bar</td></tr></tbody></table></div>
+<p>On a Mac, use <code>Cmd</code> instead of <kbd>Ctrl</kbd>.</p>
+<figure class="loop"><video muted loop playsinline preload=metadata data-loop width="1280" height="656" src="../media/uvanish-keys.mp4#t=0.1"></video><figcaption><p>Size, strength, color wheel, picker and eraser</p></figcaption></figure>
+<h2 id="the-bar"><a href="#the-bar">The bar</a></h2>
+<p>The bar at the bottom of the view has the tools, the two colors, the layer, the sliders, the channels, mirror and <em>Follow Surface</em>. With it you can close the side panel. Rest the mouse on a button to read what it does.</p>
+<figure class="loop"><video muted loop playsinline preload=metadata data-loop width="1280" height="656" src="../media/uvanish-bar.mp4#t=0.1"></video><figcaption><p>Everything within reach, and gone when you want the view for yourself</p></figcaption></figure>
+<h2 id="brushes"><a href="#brushes">Brushes</a></h2>
+<p>Press <kbd>Space</kbd> and click one. There are 48: pencils, inks, chalk, oil and watercolor, and brushes that print things, such as hair, fur, feathers, scales, stitches, chains and a zipper. Each one remembers what you change about it. The round arrow beside its name takes the changes back.</p>
+<figure class="loop"><video muted loop playsinline preload=metadata data-loop width="1280" height="656" src="../media/uvanish-brushes.mp4#t=0.1"></video><figcaption><p>One stroke of the hair brush is a whole lock</p></figcaption></figure>
+<h3 id="mixing-colors"><a href="#mixing-colors">Mixing colors</a></h3>
+<ul><li><strong>Strength</strong> is how far one stroke goes, however often it crosses itself. Lower it and paint over another color to mix the two.</li><li><strong>Flow</strong> is how much each dab lays down. Below 1 the paint builds up while you move, like an airbrush.</li><li><strong>Wet Edge</strong>, under <em>Stroke</em>, lets the paint dry like watercolor: darker at the rim, thinner in the middle.</li></ul>
+<figure class="loop"><video muted loop playsinline preload=metadata data-loop width="1280" height="656" src="../media/uvanish-mix.mp4#t=0.1"></video><figcaption><p>Half strength, low flow, wet edge</p></figcaption></figure>
+<h3 id="on-the-surface-or-on-the-screen"><a href="#on-the-surface-or-on-the-screen">On the surface or on the screen</a></h3>
+<p>With <strong>Follow Surface</strong> the brush lies on the model. A dab stays round on a slope and leaves out what lies behind an edge. Turn it off to paint flat on the screen, as Blender's own Texture Paint does.</p>
+<figure class="loop"><video muted loop playsinline preload=metadata data-loop width="1280" height="656" src="../media/uvanish-surface.mp4#t=0.1"></video><figcaption><p>Round dabs, also where the model turns away</p></figcaption></figure>
+<h3 id="make-your-own"><a href="#make-your-own">Make your own</a></h3>
+<p><strong>+</strong> beside the name of the brush saves the brush in use. The arrow next to it imports the brushes of a Photoshop file (.abr). They stay on your shelf in every file.</p>
+<figure class="loop"><video muted loop playsinline preload=metadata data-loop width="1280" height="656" src="../media/uvanish-own-brushes.mp4#t=0.1"></video><figcaption><p>Change it, press plus, or load a file</p></figcaption></figure>
+<h2 id="pen-tablet"><a href="#pen-tablet">Pen tablet</a></h2>
+<p>The two pen buttons beside <em>Size</em> and <em>Strength</em> choose what the pressure changes, for each brush by itself. With both off, a brush ignores it.</p>
+<p><strong>Tilt</strong> changes the brush when you lean the pen: larger, weaker, softer or narrow. <em>From</em> and <em>To</em> set at which angle that begins and ends. If a brush gets wide although you hold the pen as always, raise <em>From</em>.</p>
+<p><strong>Pen Test</strong> shows in the view what your tablet sends. If nothing moves there, install the driver from the maker of the tablet, or choose the other entry under <em>Tablet</em> (Windows) and start Blender again.</p>
+<figure class="loop"><video muted loop playsinline preload=metadata data-loop width="1280" height="656" src="../media/uvanish-pen.mp4#t=0.1"></video><figcaption><p>Pressure first, then the side of the pencil</p></figcaption></figure>
+<h2 id="fine-detail"><a href="#fine-detail">Fine detail</a></h2>
+<p>Every face has its own small grid of paint samples. <strong>Auto Detail</strong> makes the grid finer where you paint, and only there. Come closer to paint an eye, and the eye gets sharp.</p>
+<figure class="loop"><video muted loop playsinline preload=metadata data-loop width="1280" height="656" src="../media/uvanish-auto-detail.mp4#t=0.1"></video><figcaption><p>More samples where the fine strokes are</p></figcaption></figure>
+<ul><li><strong>Detail Level</strong> sets how fine. More than 100% is for pictures from closer by.</li><li><strong>Texture is full:</strong> choose <em>Allow a Larger Texture</em>.</li><li><strong>Large faces. Subdivide them:</strong> use <em>Edge &gt; Subdivide</em> in Edit Mode on them. The paint stays.</li></ul>
+<h2 id="the-tools"><a href="#the-tools">The tools</a></h2>
+<h3 id="fill"><a href="#fill">Fill</a></h3>
+<p>One click fills a part of the model. The list below the tools changes that to <em>Faces</em>, <em>Triangles</em>, an area of <em>Similar Color</em> or <em>Everything</em>.</p>
+<figure class="loop"><video muted loop playsinline preload=metadata data-loop width="1280" height="656" src="../media/uvanish-fill.mp4#t=0.1"></video><figcaption><p>Whole parts, single faces, or an area up to its outline</p></figcaption></figure>
+<h3 id="gradient"><a href="#gradient">Gradient</a></h3>
+<p>Drag from the first color to the second. With <strong>All Sides</strong> it also colors the back of the model.</p>
+<figure class="loop"><video muted loop playsinline preload=metadata data-loop width="1280" height="656" src="../media/uvanish-gradient.mp4#t=0.1"></video><figcaption><p>One drag, all around</p></figcaption></figure>
+<h3 id="spray"><a href="#spray">Spray</a></h3>
+<p>The paint comes for as long as you hold the button, also while the mouse stands still. Stay in one place and it gets denser. Pass quickly and only single drops land. <em>Drops</em> goes from a fine mist to large drops.</p>
+<figure class="loop"><video muted loop playsinline preload=metadata data-loop width="1280" height="656" src="../media/uvanish-spray.mp4#t=0.1"></video><figcaption><p>Dense, quick, and with big drops</p></figcaption></figure>
+<h3 id="straight-lines-and-curves"><a href="#straight-lines-and-curves">Straight lines and curves</a></h3>
+<p><kbd>Shift</kbd> draws a straight line from the last stroke. The <strong>Curve</strong> tool wants three clicks: start, middle and end. <strong>Editable Surface Path</strong> makes stitches, seams and strands that you can bend later.</p>
+<figure class="loop"><video muted loop playsinline preload=metadata data-loop width="1280" height="656" src="../media/uvanish-curves.mp4#t=0.1"></video><figcaption><p>A bow through three points, and stitches along it</p></figcaption></figure>
+<h3 id="mirror"><a href="#mirror">Mirror</a></h3>
+<p>Every stroke appears on the other side, too, along the X, Y or Z axis of the model. It wants a model that is the same on both sides. On one that is a little crooked, a thin stroke can miss its other half in places.</p>
+<figure class="loop"><video muted loop playsinline preload=metadata data-loop width="1280" height="656" src="../media/uvanish-mirror.mp4#t=0.1"></video><figcaption><p>One side painted, both done</p></figcaption></figure>
+<h3 id="select"><a href="#select">Select</a></h3>
+<p>Pick an area with a box, a lasso, a polygon, by color or by part. <kbd>Shift</kbd> adds, <kbd>Ctrl</kbd> removes. The brush then stays inside, and the rest of the model is hatched.</p>
+<figure class="loop"><video muted loop playsinline preload=metadata data-loop width="1280" height="656" src="../media/uvanish-select.mp4#t=0.1"></video><figcaption><p>The brush stays inside</p></figcaption></figure>
+<h3 id="stickers"><a href="#stickers">Stickers</a></h3>
+<p><kbd>D</kbd>, then click to place a picture. It stays editable on a layer of its own: <kbd>G</kbd> moves it, <kbd>Shift</kbd> <kbd>S</kbd> scales it, <kbd>Shift</kbd> <kbd>R</kbd> turns it.</p>
+<figure class="loop"><video muted loop playsinline preload=metadata data-loop width="1280" height="656" src="../media/uvanish-stickers.mp4#t=0.1"></video><figcaption><p>Move, turn, scale, place</p></figcaption></figure>
+<h3 id="smudge-blur-and-clone"><a href="#smudge-blur-and-clone">Smudge, blur and clone</a></h3>
+<p><strong>Smudge</strong> drags the paint along like a finger, <strong>Blur</strong> softens it. For <strong>Clone</strong>, <kbd>Ctrl</kbd> click the place to copy from, then paint.</p>
+<figure class="loop"><video muted loop playsinline preload=metadata data-loop width="1280" height="656" src="../media/uvanish-smudge.mp4#t=0.1"></video><figcaption><p>Three ways to work with paint that is already there</p></figcaption></figure>
+<h2 id="more-than-color"><a href="#more-than-color">More than color</a></h2>
+<p>A stroke can paint color, roughness, metal and height at once. Turn them on under <em>Channels</em> or in the bar.</p>
+<figure class="loop"><video muted loop playsinline preload=metadata data-loop width="1280" height="656" src="../media/uvanish-channels.mp4#t=0.1"></video><figcaption><p>One line of gold: shiny, metallic and raised</p></figcaption></figure>
+<p><strong>Smart materials</strong> do that for the whole surface: porcelain, copper, leather, steel and others.</p>
+<figure class="loop"><video muted loop playsinline preload=metadata data-loop width="1280" height="656" src="../media/uvanish-smart-materials.mp4#t=0.1"></video><figcaption><p>The same model in four materials</p></figcaption></figure>
+<h2 id="layers"><a href="#layers">Layers</a></h2>
+<p>Your paint sits on layers. A new one goes right above the one you are on. Click one to paint on it, drag it to another place, hide it with the eye, or make it weaker. There are 15 blend modes: <em>Multiply</em> for shadows, <em>Screen</em> or <em>Glow</em> for light, <em>Color</em> to tint.</p>
+<figure class="loop"><video muted loop playsinline preload=metadata data-loop width="1280" height="656" src="../media/uvanish-layers.mp4#t=0.1"></video><figcaption><p>A picture made of layers</p></figcaption></figure>
+<figure class="loop"><video muted loop playsinline preload=metadata data-loop width="1280" height="656" src="../media/uvanish-blend-modes.mp4#t=0.1"></video><figcaption><p>The same layer in different modes</p></figcaption></figure>
+<ul><li><strong>Clip to Layer Below</strong> keeps a layer inside the paint of the one below.</li><li><strong>Alpha Lock</strong> keeps your strokes on what is already painted.</li></ul>
+<figure class="loop"><video muted loop playsinline preload=metadata data-loop width="1280" height="656" src="../media/uvanish-clip.mp4#t=0.1"></video><figcaption><p>Clipped to the waves</p></figcaption></figure>
+<h3 id="masks"><a href="#masks">Masks</a></h3>
+<p>Choose <strong>Mask</strong> beside <em>Layer</em>. Painting shows the layer, <kbd>Ctrl</kbd> hides it. <strong>From Region</strong> turns your selection into the mask.</p>
+<figure class="loop"><video muted loop playsinline preload=metadata data-loop width="1280" height="656" src="../media/uvanish-masks.mp4#t=0.1"></video><figcaption><p>Hidden with Ctrl, and back again</p></figcaption></figure>
+<h3 id="edge-wear-chips-dirt-and-rust"><a href="#edge-wear-chips-dirt-and-rust">Edge wear, chips, dirt and rust</a></h3>
+<p>These fill layers know the shape of the model. <em>Edge Wear</em> and <em>Chipped Paint</em> find the edges, <em>Dirt</em> and <em>Rust</em> go into the hollows. Change the amount or the color whenever you like.</p>
+<figure class="loop"><video muted loop playsinline preload=metadata data-loop width="1280" height="656" src="../media/uvanish-wear.mp4#t=0.1"></video><figcaption><p>Years of use, on a layer</p></figcaption></figure>
+<h3 id="adjust-colors"><a href="#adjust-colors">Adjust Colors</a></h3>
+<p>Changes hue, saturation, brightness and contrast of everything below it. Nothing is painted over.</p>
+<figure class="loop"><video muted loop playsinline preload=metadata data-loop width="1280" height="656" src="../media/uvanish-adjust.mp4#t=0.1"></video><figcaption><p>One layer, all the colors</p></figcaption></figure>
+<h2 id="edit-in-2d"><a href="#edit-in-2d">Edit in 2D</a></h2>
+<p>For what is easier on a flat picture, such as text, a filter or a retouch.</p>
+<ol><li>Turn the view to the side you want and choose <strong>Edit in 2D</strong>. You get a picture of just this view, without light. It opens in the program you have chosen under <em>Program</em>.</li><li>Paint, and save the picture under its own name, as a PNG or a PSD. From Krita, Clip Studio Paint or GIMP, export a PNG over the old one.</li><li>Choose <strong>Bring Back</strong>. Only what you have changed lands on the model, on a layer of its own.</li></ol>
+<figure class="loop"><video muted loop playsinline preload=metadata data-loop width="1280" height="656" src="../media/uvanish-edit-in-2d.mp4#t=0.1"></video><figcaption><p>To Krita and back</p></figcaption></figure>
+<aside>Keep the size of the picture and the shape and pose of the model. Otherwise the changes don't fit.</aside>
+<h2 id="any-model"><a href="#any-model">Any model</a></h2>
+<h3 id="with-textures-already"><a href="#with-textures-already">With textures already</a></h3>
+<p>The paint starts with the color, roughness and metal of the materials on the model, and you go on from there. The normal map, glow and transparency stay as they are, and the export writes them out again.</p>
+<figure class="loop"><video muted loop playsinline preload=metadata data-loop width="1280" height="656" src="../media/uvanish-textured.mp4#t=0.1"></video><figcaption><p>New stripes on top of the old textures</p></figcaption></figure>
+<h3 id="sculpts-scans-and-generated-models"><a href="#sculpts-scans-and-generated-models">Sculpts, scans and generated models</a></h3>
+<p>You can paint on a mess of triangles as it is. If a model is very dense or broken, choose <strong>Create Paint Target</strong> first: you get a clean, solid copy to paint on. Export it with <em>High-Poly Normals</em>, and the fine relief of the original comes back as a normal map.</p>
+<figure class="loop"><video muted loop playsinline preload=metadata data-loop width="1280" height="656" src="../media/uvanish-any-mesh.mp4#t=0.1"></video><figcaption><p>Nobody has to unwrap these</p></figcaption></figure>
+<h3 id="change-the-mesh-later"><a href="#change-the-mesh-later">Change the mesh later</a></h3>
+<p>The paint follows cuts, bevels, extrusions and other edits.</p>
+<figure class="loop"><video muted loop playsinline preload=metadata data-loop width="1280" height="656" src="../media/uvanish-mesh-edit.mp4#t=0.1"></video><figcaption><p>A longer neck, the same paint</p></figcaption></figure>
+<h2 id="export"><a href="#export">Export</a></h2>
+<p>Leave the paint mode, select what you want to export and choose <strong>Export Model + Texture</strong>. The settings are on the right side of the file window. Press <kbd>N</kbd> there if you don't see them.</p>
+<div class=table><table><thead><tr><th>Target</th><th>What you get</th></tr></thead><tbody><tr><td>Unreal Engine</td><td>FBX with a DirectX normal map. Turn off <em>Recompute Normals</em> at the import, and <em>sRGB</em> on the ORM map</td></tr><tr><td>Unity URP, HDRP</td><td>FBX and a mask map for the Lit shader. Turn off <em>sRGB</em> on the mask map</td></tr><tr><td>Godot</td><td>One GLB file with everything inside. Turn on <em>High Quality</em> for its textures in Godot</td></tr><tr><td>Custom</td><td>FBX, GLB, glTF or OBJ, and your choice of normals</td></tr></tbody></table></div>
+<figure class="loop"><video muted loop playsinline preload=metadata data-loop width="1280" height="656" src="../media/uvanish-export.mp4#t=0.1"></video><figcaption><p>From the panel to the engine</p></figcaption></figure>
+<ul><li><strong>Fewer Islands</strong> cuts the model into a few large pieces, so that you find your way on the texture in other programs.</li><li><strong>Keep Last UVs</strong> uses the layout of your last export again. Paint a second color version and just swap the textures.</li><li>To use a UV map of your own, pick it under <em>UV</em>. Its islands must not overlap.</li></ul>
+<h2 id="if-something-goes-wrong"><a href="#if-something-goes-wrong">If something goes wrong</a></h2>
+<ul><li><strong>The brush leaves no paint:</strong> read the line under the title of the panel. You may be on a mask, or on the base below a layer that covers it. Look at the selection as well.</li><li><strong>A message mentions the normals:</strong> in Edit Mode use <em>Mesh &gt; Normals &gt; Recalculate Outside</em>.</li><li><strong>Lines look blocky or fuzzy:</strong> see <a href="#fine-detail">Fine detail</a>.</li><li><strong>The model is gray:</strong> this view shows no textures. Go to <em>Material Preview</em>.</li><li><strong>The model shows in Solid but not in Material Preview:</strong> give Blender a minute the first time. If it is still missing, update the driver of your graphics card, or choose <em>OpenGL</em> under <em>Edit &gt; Preferences &gt; System &gt; Backend</em>.</li><li><strong>Shiny or dark patches in the engine:</strong> turn off <em>sRGB</em> for the ORM or mask map.</li><li><strong>Colored steps along the paint in Godot:</strong> select the color texture, open the <em>Import</em> tab, turn on <em>High Quality</em> and click <em>Reimport</em>.</li><li><strong>Thin leaves disappear in the export:</strong> choose a larger <em>Size</em>.</li></ul>
+<h2 id="good-to-know"><a href="#good-to-know">Good to know</a></h2>
+<ul><li>You paint on one mesh at a time. <kbd>Alt</kbd> click changes to the next.</li><li>A larger paint texture needs more graphics memory. If painting becomes slow, use a smaller one.</li><li>Glow and Model Opacity show in Material Preview, not in Solid shading.</li><li>Once a day UVanish asks its public page on GitHub for the number of the latest version, if Blender may go online. It sends nothing about you or your work. You can switch that off in its preferences.</li></ul>
+<footer><a href="../posefill/">Next: PoseFill AI</a></footer></main></div>
+<script src="../assets/site.js" data-up="../"></script>
+</body>
+</html>
