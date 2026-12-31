@@ -1,6 +1,6 @@
 title: UVanish
 line: Paint 3D models in Blender without UVs
-needs: Blender 4.5 or newer · Windows, macOS or Linux · a mouse or a pen tablet
+needs: Blender 4.5 or newer · Windows or macOS, Linux untested · a mouse or a pen tablet
 cover: uvanish
 
 ## Start here
@@ -11,8 +11,8 @@ You paint straight onto the model. There is nothing to unwrap before, and the ex
 
 ### Install
 
-1. In Blender open **Edit > Preferences > Add-ons**. In the menu at the top right choose **Install from Disk…** and pick `uvanish-1.11.0.zip`. Don't unpack it.
-2. Make sure that **UVanish** is switched on.
+1. In Blender open **Edit > Preferences > Get Extensions**. In the menu at the top right choose **Install from Disk…** and pick `uvanish-1.11.0.zip`. Don't unpack it. If Safari does that by itself, turn off *Open safe files after downloading* in its settings and download it again.
+2. Move the mouse over the 3D view and press `N`. UVanish has its own tab there.
 
 ### Your first strokes
 
@@ -32,7 +32,7 @@ You paint straight onto the model. There is nothing to unwrap before, and the ex
 | Left mouse button | Paint. With `Ctrl` the second color, with `Shift` a straight line from the last stroke |
 | Right mouse button | Color wheel |
 | `Space` | All brushes and blend modes |
-| `F` | Size: move the mouse, then click |
+| `F` | Size: move the mouse, then click. `[` and `]` also change it |
 | `Shift` `F` | Strength, for the spray its flow |
 | `S` | Pick the color under the mouse |
 | `X` | Swap the two colors |
@@ -42,12 +42,18 @@ You paint straight onto the model. There is nothing to unwrap before, and the ex
 | `Ctrl` `Z` | Undo. With `Shift`: redo |
 | `Ctrl` `D` | Drop the selection |
 | `Ctrl` `I` | Turn the selection around |
-| `Alt` click | Go on with another prepared mesh |
+| `Alt` click, `Alt` `Q` | Go on with another prepared mesh |
 | `Alt` `H` | Hide or show the bar |
 
 On a Mac, use `Cmd` instead of `Ctrl`.
 
 !loop uvanish-keys.mp4 | Size, strength, color wheel, picker and eraser
+
+## What you see
+
+*Solid* shading shows the paint in a soft light and is the fastest place to paint. `L` takes the light away and shows the bare colors. Go to *Material Preview* to see roughness, metal, height, glow and transparency.
+
+You can paint in every 3D view: front and side next to each other, in Quad View, or with one view over the whole window. The bar goes with the mouse.
 
 ## The bar
 
@@ -98,6 +104,8 @@ Every face has its own small grid of paint samples. **Auto Detail** makes the gr
 !loop uvanish-auto-detail.mp4 | More samples where the fine strokes are
 
 - **Detail Level** sets how fine. More than 100% is for pictures from closer by.
+- The **Detail** tool makes the faces that you paint over finer by hand.
+- To make the whole model finer, choose a larger size under *Resolution* and click **Re-layout**. The paint stays.
 - **Texture is full:** choose *Allow a Larger Texture*.
 - **Large faces. Subdivide them:** use *Edge > Subdivide* in Edit Mode on them. The paint stays.
 
@@ -108,6 +116,10 @@ Every face has its own small grid of paint samples. **Auto Detail** makes the gr
 One click fills a part of the model. The list below the tools changes that to *Faces*, *Triangles*, an area of *Similar Color* or *Everything*.
 
 !loop uvanish-fill.mp4 | Whole parts, single faces, or an area up to its outline
+
+**Fill Selected Faces** at the top of the panel colors what you have selected in *Edit Mode*. With vertices or edges selected, the color fades towards the next ones, and *Softness* sets how far.
+
+!loop uvanish-fill-selected.mp4 | Select in Edit Mode, fill in one click
 
 ### Gradient
 
@@ -186,11 +198,23 @@ These fill layers know the shape of the model. *Edge Wear* and *Chipped Paint* f
 
 !loop uvanish-wear.mp4 | Years of use, on a layer
 
+### Glow and see-through parts
+
+**Glow** makes the color of a layer emit light. **Model Opacity** lets a layer fade the model or cut holes into it. You see both in *Material Preview* and in renders as soon as you leave the paint mode. The export writes a map for each.
+
+!loop uvanish-glow.mp4 | The paint on this layer is a light
+
 ### Adjust Colors
 
 Changes hue, saturation, brightness and contrast of everything below it. Nothing is painted over.
 
 !loop uvanish-adjust.mp4 | One layer, all the colors
+
+## Fill and bake
+
+**Fill**, **Fill with Image** and **Fill with Material** cover the whole surface, the selected faces, the edges, the hollows or what faces up. They go onto the layer or mask that you are on. An image is laid on from three sides, so it needs no UVs either.
+
+**Bake Occlusion** stores soft contact shadows for the export and for the masks. **Bake Height from Mesh** takes the relief of a sculpted copy.
 
 ## Edit in 2D
 
@@ -201,6 +225,8 @@ For what is easier on a flat picture, such as text, a filter or a retouch.
 3. Choose **Bring Back**. Only what you have changed lands on the model, on a layer of its own.
 
 !loop uvanish-edit-in-2d.mp4 | To Krita and back
+
+One picture shows one side. Take one from the front and one from the side. The pictures lie in the folder *UVanish 2D* beside your .blend file, and you can delete them when you are done.
 
 > Keep the size of the picture and the shape and pose of the model. Otherwise the changes don't fit.
 
@@ -214,7 +240,9 @@ The paint starts with the color, roughness and metal of the materials on the mod
 
 ### Sculpts, scans and generated models
 
-You can paint on a mess of triangles as it is. If a model is very dense or broken, choose **Create Paint Target** first: you get a clean, solid copy to paint on. Export it with *High-Poly Normals*, and the fine relief of the original comes back as a normal map.
+You can paint on a mess of triangles as it is. If a model is very dense or broken, choose **Create Paint Target** first: you get a clean, solid copy to paint on. Leave the original in its place and export the copy with *High-Poly Normals*: the fine relief of the original comes back as a normal map.
+
+!loop uvanish-clean-copy.mp4 | A clean copy with the colors of the original
 
 !loop uvanish-any-mesh.mp4 | Nobody has to unwrap these
 
@@ -223,6 +251,13 @@ You can paint on a mess of triangles as it is. If a model is very dense or broke
 The paint follows cuts, bevels, extrusions and other edits.
 
 !loop uvanish-mesh-edit.mp4 | A longer neck, the same paint
+
+## Saving
+
+- The paint is stored in the .blend file. Save it as usual, also while you paint.
+- Paint stays with its object when you rename, copy or append it.
+- Somebody without UVanish can open and render the file. It is only needed to go on painting.
+- If only an exported GLB is left, import it and click **Start Painting**. Color, roughness and metal come back, the layers don't.
 
 ## Export
 
@@ -237,9 +272,13 @@ Leave the paint mode, select what you want to export and choose **Export Model +
 
 !loop uvanish-export.mp4 | From the panel to the engine
 
+- **Size** on *AUTO* picks a texture size for your paint, up to 4096. You can choose up to 8192.
+- Several objects share one set of textures, or get one each with **Per Object**.
+- **Separate Maps** also writes occlusion, roughness and metal as single gray images.
 - **Fewer Islands** cuts the model into a few large pieces, so that you find your way on the texture in other programs.
 - **Keep Last UVs** uses the layout of your last export again. Paint a second color version and just swap the textures.
 - To use a UV map of your own, pick it under *UV*. Its islands must not overlap.
+- Rigs, shape keys and animation come along in FBX and GLB. Modifiers that you see in the view become part of the model. A model with shape keys leaves them out.
 
 ## If something goes wrong
 
@@ -250,11 +289,15 @@ Leave the paint mode, select what you want to export and choose **Export Model +
 - **The model shows in Solid but not in Material Preview:** give Blender a minute the first time. If it is still missing, update the driver of your graphics card, or choose *OpenGL* under *Edit > Preferences > System > Backend*.
 - **Shiny or dark patches in the engine:** turn off *sRGB* for the ORM or mask map.
 - **Colored steps along the paint in Godot:** select the color texture, open the *Import* tab, turn on *High Quality* and click *Reimport*.
-- **Thin leaves disappear in the export:** choose a larger *Size*.
+- **Thin leaves disappear in the export:** choose a larger *Size*, or give small parts textures of their own with *Per Object*.
+- **Paint sits in a strange place after subdividing:** set *UV Smooth* of the Subdivision modifier to *None*.
+- **An error message:** the whole text is in Blender's *Info* editor.
 
 ## Good to know
 
 - You paint on one mesh at a time. `Alt` click changes to the next.
 - A larger paint texture needs more graphics memory. If painting becomes slow, use a smaller one.
-- Glow and Model Opacity show in Material Preview, not in Solid shading.
+- Faces with more than four corners become triangles when you start. Your original mesh is kept.
+- UVanish needs one free UV slot on the mesh. Blender allows eight.
+- Above about 200,000 faces, fine textures of the original model may get softer. UVanish tells you.
 - Once a day UVanish asks its public page on GitHub for the number of the latest version, if Blender may go online. It sends nothing about you or your work. You can switch that off in its preferences.
