@@ -11,7 +11,7 @@ You paint straight onto the model. There is nothing to unwrap before, and the ex
 
 ### Install
 
-1. In Blender open **Edit > Preferences > Get Extensions**. In the menu at the top right choose **Install from Disk…** and pick `uvanish-1.11.0.zip`. Don't unpack it. If Safari does that by itself, turn off *Open safe files after downloading* in its settings and download it again.
+1. In Blender open **Edit > Preferences > Get Extensions**. In the menu at the top right choose **Install from Disk…** and pick `uvanish-1.11.1.zip`. Don't unpack it. If Safari does that by itself, turn off *Open safe files after downloading* in its settings and download it again.
 2. Move the mouse over the 3D view and press `N`. UVanish has its own tab there.
 
 ### Your first strokes
