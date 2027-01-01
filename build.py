@@ -15,7 +15,7 @@ import pathlib
 import re
 
 HERE = pathlib.Path(__file__).parent
-ORDER = ["uvanish", "posefill", "glyph", "anime-hair-studio", "tilesnap", "celtrace", "bmixer", "barray", "bref", "world-generator"]
+ORDER = ["hairshaper", "uvanish", "posefill", "glyph", "anime-hair-studio", "tilesnap", "celtrace", "bmixer", "barray", "bref", "world-generator"]
 SHOP = "https://gizmoneko.gumroad.com"
 KEYS = {"N", "M", "I", "G", "Space", "Shift", "Alt", "A", "P", "Ctrl", "Tab", "S", "X", "Z", "Esc", "Wheel", "K", "E", "B", "F", "L", "D", "H", "R"}
 

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HairShaper Studio documentation, gizmoNeko</title>
+<meta name="description" content="Grow and groom hair in Blender, then make game cards or a solid mesh for printing">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the text</a>
+<header class="bar"><a class="home" href="../"><img src="../assets/logo.svg" alt="" width="34" height="34">gizmoNeko <span>docs</span></a>
+<nav aria-label="Products"><a href="../hairshaper/" aria-current=page>HairShaper Studio</a><a href="../uvanish/">UVanish</a><a href="../posefill/">PoseFill AI</a><a href="../glyph/">Glyph</a><a href="../anime-hair-studio/">Anime Hair Studio</a><a href="../tilesnap/">TileSnap</a><a href="../celtrace/">CelTrace</a><a href="../bmixer/">BMixer+</a><a href="../barray/">BArray</a><a href="../bref/">BRef</a><a href="../world-generator/">World Generator</a></nav>
+<div class="find"><input type="search" placeholder="Search" aria-label="Search the documentation" autocomplete="off"><div class="hits" hidden></div></div>
+<a class="shop" href="https://gizmoneko.gumroad.com">Shop</a></header>
+<div class="page hairshaper">
+<nav class="toc" aria-label="On this page"><details open><summary>On this page</summary><ol><li class="l2"><a href="#start-here">Start here</a></li><li class="l2"><a href="#install">Install</a></li><li class="l3"><a href="#open-the-card">Open the card</a></li><li class="l2"><a href="#styles-and-parts">Styles and parts</a></li><li class="l3"><a href="#mix-a-style">Mix a style</a></li><li class="l2"><a href="#paint-the-hairline">Paint the hairline</a></li><li class="l2"><a href="#guides-and-brushes">Guides and brushes</a></li><li class="l3"><a href="#draw-from-scratch">Draw from scratch</a></li><li class="l3"><a href="#comb-and-cut">Comb and cut</a></li><li class="l2"><a href="#partings-and-ties">Partings and ties</a></li><li class="l3"><a href="#ponytails-and-buns">Ponytails and buns</a></li><li class="l2"><a href="#braids">Braids</a></li><li class="l3"><a href="#braids-along-the-scalp">Braids along the scalp</a></li><li class="l2"><a href="#curl-and-clumps">Curl and clumps</a></li><li class="l3"><a href="#finish-the-layer">Finish the layer</a></li><li class="l2"><a href="#color">Color</a></li><li class="l2"><a href="#facial-hair">Facial hair</a></li><li class="l3"><a href="#mustaches">Mustaches</a></li><li class="l2"><a href="#character-movement">Character movement</a></li><li class="l2"><a href="#game-cards">Game cards</a></li><li class="l3"><a href="#edit-and-export">Edit and export</a></li><li class="l3"><a href="#unreal-strands">Unreal strands</a></li><li class="l2"><a href="#solid-hair-for-printing">Solid hair for printing</a></li><li class="l2"><a href="#troubleshooting">Troubleshooting</a></li><li class="l2"><a href="#credits">Credits</a></li></ol></details></nav>
+<main id="main"><div class="title"><h1>HairShaper Studio</h1><p>Grow and groom hair in Blender, then make game cards or a solid mesh for printing</p><p class="needs">Blender 4.2 or newer · Windows, Linux and macOS · See testing notes below</p></div>
+<h2 id="start-here"><a href="#start-here">Start here</a></h2>
+<p>HairShaper Studio 0.1.0 grows strands on a character mesh. Try a style first to see how the hair fits. For a custom hairline, paint the roots and draw guides to set the direction of each lock.</p>
+<figure class="tube"><a href="https://www.youtube.com/watch?v=JDXcEMtZXU4" data-tube="JDXcEMtZXU4"><img src="https://i.ytimg.com/vi/JDXcEMtZXU4/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><i></i></a><figcaption><p>HairShaper Studio in Blender · Silent walkthrough by gizmoneko</p><span>16:33</span></figcaption></figure>
+<ol class="chapters"><li><a href="https://www.youtube.com/watch?v=JDXcEMtZXU4&t=0s" data-at="JDXcEMtZXU4"><b>00:00</b>The card</a></li><li><a href="https://www.youtube.com/watch?v=JDXcEMtZXU4&t=49s" data-at="JDXcEMtZXU4"><b>00:49</b>Styles</a></li><li><a href="https://www.youtube.com/watch?v=JDXcEMtZXU4&t=114s" data-at="JDXcEMtZXU4"><b>01:54</b>Styles in parts</a></li><li><a href="https://www.youtube.com/watch?v=JDXcEMtZXU4&t=171s" data-at="JDXcEMtZXU4"><b>02:51</b>Painting</a></li><li><a href="https://www.youtube.com/watch?v=JDXcEMtZXU4&t=230s" data-at="JDXcEMtZXU4"><b>03:50</b>Guides</a></li><li><a href="https://www.youtube.com/watch?v=JDXcEMtZXU4&t=277s" data-at="JDXcEMtZXU4"><b>04:37</b>Guide brushes</a></li><li><a href="https://www.youtube.com/watch?v=JDXcEMtZXU4&t=353s" data-at="JDXcEMtZXU4"><b>05:53</b>Drawing hair by hand</a></li><li><a href="https://www.youtube.com/watch?v=JDXcEMtZXU4&t=398s" data-at="JDXcEMtZXU4"><b>06:38</b>Partings, ties and buns</a></li><li><a href="https://www.youtube.com/watch?v=JDXcEMtZXU4&t=454s" data-at="JDXcEMtZXU4"><b>07:34</b>Braids</a></li><li><a href="https://www.youtube.com/watch?v=JDXcEMtZXU4&t=514s" data-at="JDXcEMtZXU4"><b>08:34</b>Curls on a guide</a></li><li><a href="https://www.youtube.com/watch?v=JDXcEMtZXU4&t=556s" data-at="JDXcEMtZXU4"><b>09:16</b>Curl and clumps</a></li><li><a href="https://www.youtube.com/watch?v=JDXcEMtZXU4&t=645s" data-at="JDXcEMtZXU4"><b>10:45</b>Color</a></li><li><a href="https://www.youtube.com/watch?v=JDXcEMtZXU4&t=718s" data-at="JDXcEMtZXU4"><b>11:58</b>Beards, brows and lashes</a></li><li><a href="https://www.youtube.com/watch?v=JDXcEMtZXU4&t=804s" data-at="JDXcEMtZXU4"><b>13:24</b>It follows the character</a></li><li><a href="https://www.youtube.com/watch?v=JDXcEMtZXU4&t=819s" data-at="JDXcEMtZXU4"><b>13:39</b>Game cards</a></li><li><a href="https://www.youtube.com/watch?v=JDXcEMtZXU4&t=881s" data-at="JDXcEMtZXU4"><b>14:41</b>Rig, export and Unreal</a></li><li><a href="https://www.youtube.com/watch?v=JDXcEMtZXU4&t=932s" data-at="JDXcEMtZXU4"><b>15:32</b>Solid hair for 3D printing</a></li><li><a href="https://www.youtube.com/watch?v=JDXcEMtZXU4&t=977s" data-at="JDXcEMtZXU4"><b>16:17</b>HairShaper Studio</a></li></ol>
+<h2 id="install"><a href="#install">Install</a></h2>
+<p>Choose the ZIP for the computer running Blender. Leave it zipped. In <strong>Edit → Preferences → Get Extensions</strong>, open the arrow at the top right. Choose <strong>Install from Disk</strong> and select the file.</p>
+<ul><li>Windows x64 — <code>hairshaper_studio-0.1.0-windows-x64.zip</code></li><li>Linux x64 — <code>hairshaper_studio-0.1.0-linux-x64.zip</code></li><li>Apple silicon — <code>hairshaper_studio-0.1.0-macos-arm64.zip</code></li><li>Intel Mac — <code>hairshaper_studio-0.1.0-macos-x64.zip</code> (untested)</li></ul>
+<aside>Blender 4.2–4.4 and the Intel Mac package are untested. The add-on was tried in Blender 4.5 LTS and 5.3. Export Groom and Send to Unreal need Blender 5.</aside>
+<h3 id="open-the-card"><a href="#open-the-card">Open the card</a></h3>
+<p>Select the head or body mesh. In the 3D Viewport, press <kbd>N</kbd>, open <strong>HairShaper</strong> and choose <strong>Open the card</strong>. Drag the title to move the panel or drop it over the sidebar to dock it.</p>
+<p>Click <strong>+</strong> and choose a layer. Pick its row to edit it. The eye hides the layer. Click the bin twice to remove it. Use <code>Ctrl Z</code> to undo a stroke or a layer change.</p>
+<h2 id="styles-and-parts"><a href="#styles-and-parts">Styles and parts</a></h2>
+<p>For a preset, start with an upright head facing Blender’s negative Y axis. Choose <strong>Start from a style</strong>, pick a thumbnail and check the hairline from the side as well as the front. There are 65 scalp styles, 17 beards and 9 mustaches.</p>
+<figure class="loop"><video muted loop playsinline preload=metadata data-loop width="760" height="534" src="../media/hairshaper-styles.mp4#t=0.1"></video><figcaption><p>Trying different styles on the same head.</p></figcaption></figure>
+<h3 id="mix-a-style"><a href="#mix-a-style">Mix a style</a></h3>
+<p>Choose a front, top, sides and back separately. The library has 98 parts. Keep the sides you like and try different fronts. Check the joins with the head turned, then save the combination as a style or save a single part for reuse.</p>
+<figure class="loop"><video muted loop playsinline preload=metadata data-loop width="760" height="534" src="../media/hairshaper-parts.mp4#t=0.1"></video><figcaption><p>Changing one section at a time.</p></figcaption></figure>
+<h2 id="paint-the-hairline"><a href="#paint-the-hairline">Paint the hairline</a></h2>
+<p>Pick <strong>Paint → Where it grows</strong> and brush over the skin. Start with the outline. Hold <kbd>Shift</kbd> to erase. Press <kbd>M</kbd> to switch Mirror off before painting an uneven hairline. Use <kbd>Z</kbd> and <kbd>X</kbd> to change the brush radius.</p>
+<figure class="loop"><video muted loop playsinline preload=metadata data-loop width="760" height="534" src="../media/hairshaper-paint.mp4#t=0.1"></video><figcaption><p>Painting local length over the growth area.</p></figcaption></figure>
+<ul><li><strong>Fullness</strong> varies density within the painted area. Green is sparse, yellow uses the layer value and red is fuller.</li><li><strong>Length</strong> shortens or lengthens the hair locally. Try a shorter patch at the temples.</li><li><strong>Keep clear</strong> excludes roots from every layer on this mesh. Hold <kbd>Shift</kbd> to remove the exclusion.</li></ul>
+<p>Press <kbd>G</kbd> while painting or click <strong>Grow</strong> to see the result. For frequent changes, turn on live growth. Click <strong>Done</strong> to leave the tool.</p>
+<h2 id="guides-and-brushes"><a href="#guides-and-brushes">Guides and brushes</a></h2>
+<p>Use <strong>Make guides in painted area</strong> or draw your own guides. Pick <strong>Guides</strong> and grab a guide by its middle for a broad bend. Grab the tip to change the end. The root stays on the skin.</p>
+<figure class="loop"><video muted loop playsinline preload=metadata data-loop width="760" height="534" src="../media/hairshaper-guides.mp4#t=0.1"></video><figcaption><p>Shaping a lock by moving its guides.</p></figcaption></figure>
+<h3 id="draw-from-scratch"><a href="#draw-from-scratch">Draw from scratch</a></h3>
+<p>You can draw directly on bare skin without painting a mask first. Draw the path from the root outward. Use <strong>On the head</strong> to follow the surface. Adjust the offset along the guide to lift the ends away from the scalp. Use <strong>Seed</strong> to place more guides.</p>
+<figure class="loop"><video muted loop playsinline preload=metadata data-loop width="760" height="534" src="../media/hairshaper-draw.mp4#t=0.1"></video><figcaption><p>Drawing the path of the hair by hand.</p></figcaption></figure>
+<h3 id="comb-and-cut"><a href="#comb-and-cut">Comb and cut</a></h3>
+<p>Isolate a section with selection, hiding or locking. Use <strong>Comb</strong> to line up neighboring guides. Try <strong>Lift</strong> at the roots and <strong>Gather</strong> near the ends. Switch back to Grab and hold <kbd>Shift</kbd> to smooth a bend. For an even fringe, look straight at it and drag <strong>Cut</strong> across the guides at the desired height.</p>
+<figure class="loop"><video muted loop playsinline preload=metadata data-loop width="760" height="534" src="../media/hairshaper-cut.mp4#t=0.1"></video><figcaption><p>Trimming several guides with one stroke.</p></figcaption></figure>
+<h2 id="partings-and-ties"><a href="#partings-and-ties">Partings and ties</a></h2>
+<p>On a scalp layer, choose <strong>Part</strong>. Draw the parting from the hairline back across the scalp. Check the direction on either side and comb the ends into place.</p>
+<figure class="loop"><video muted loop playsinline preload=metadata data-loop width="760" height="534" src="../media/hairshaper-part.mp4#t=0.1"></video><figcaption><p>Drawing a parting across the scalp.</p></figcaption></figure>
+<h3 id="ponytails-and-buns"><a href="#ponytails-and-buns">Ponytails and buns</a></h3>
+<p>Gather the hair at the tie. Change the path of the tail with a curve, mirror the tie for pigtails or wind the hair into a bun. Check the silhouette from behind.</p>
+<figure class="loop"><video muted loop playsinline preload=metadata data-loop width="760" height="534" src="../media/hairshaper-tie.mp4#t=0.1"></video><figcaption><p>Gathering long hair into a tied style.</p></figcaption></figure>
+<h2 id="braids"><a href="#braids">Braids</a></h2>
+<p>Select at least three guides for a loose braid. Try the three-strand, fishtail and rope patterns on the same selection to compare the shape of the weave.</p>
+<figure class="loop"><video muted loop playsinline preload=metadata data-loop width="760" height="534" src="../media/hairshaper-braid.mp4#t=0.1"></video><figcaption><p>Braiding a selection of guides.</p></figcaption></figure>
+<h3 id="braids-along-the-scalp"><a href="#braids-along-the-scalp">Braids along the scalp</a></h3>
+<p>Use the <strong>Braid</strong> brush to draw the route on the head. For cornrows, draw adjacent paths and check their spacing from above.</p>
+<figure class="loop"><video muted loop playsinline preload=metadata data-loop width="760" height="534" src="../media/hairshaper-head_braids.mp4#t=0.1"></video><figcaption><p>Following a path over the scalp.</p></figcaption></figure>
+<h2 id="curl-and-clumps"><a href="#curl-and-clumps">Curl and clumps</a></h2>
+<p>Select a guide and curl it. Read the graph from root on the left to tip on the right. Keep the left side low and raise the right to curl just the ends. Try a wave for a softer bend.</p>
+<figure class="loop"><video muted loop playsinline preload=metadata data-loop width="760" height="534" src="../media/hairshaper-curls.mp4#t=0.1"></video><figcaption><p>Adjusting curl along a guide.</p></figcaption></figure>
+<h3 id="finish-the-layer"><a href="#finish-the-layer">Finish the layer</a></h3>
+<p>Open <strong>Hair settings → Curl and clumps</strong>. Adjust clumps to bring strands together, then add frizz to break up the outline. Inspect the ends up close. Under <strong>More</strong>, set strand thickness and use the root-to-tip graph to taper it.</p>
+<figure class="loop"><video muted loop playsinline preload=metadata data-loop width="760" height="534" src="../media/hairshaper-shape.mp4#t=0.1"></video><figcaption><p>Changing the way the strands group together.</p></figcaption></figure>
+<h2 id="color"><a href="#color">Color</a></h2>
+<p>Switch to Material Preview to see color changes. In <strong>Hair settings → Color</strong>, set melanin, redness and gray or choose a dye. Edit the gradient from roots on the left to tips on the right.</p>
+<p>Select guides before changing the color for a streak. Clear the selection to work on the whole layer again.</p>
+<figure class="loop"><video muted loop playsinline preload=metadata data-loop width="760" height="534" src="../media/hairshaper-colour.mp4#t=0.1"></video><figcaption><p>Trying different hair colors.</p></figcaption></figure>
+<h2 id="facial-hair"><a href="#facial-hair">Facial hair</a></h2>
+<p>Use separate layers for a beard, stubble, eyebrows and fine fuzz. Paint the outline of a brow, then use <strong>Flow</strong> in the sidebar to turn the hairs. For eyelashes, trace the edge of the lid. Upper and lower lashes have separate layers.</p>
+<figure class="loop"><video muted loop playsinline preload=metadata data-loop width="760" height="534" src="../media/hairshaper-faces.mp4#t=0.1"></video><figcaption><p>Trying beard styles on the face.</p></figcaption></figure>
+<h3 id="mustaches"><a href="#mustaches">Mustaches</a></h3>
+<p>Add a <strong>Mustache</strong> layer. Paint under the nose and check the upper lip from the side. Use <strong>Ends</strong> to turn the tips up or leave them straight.</p>
+<figure class="loop"><video muted loop playsinline preload=metadata data-loop width="760" height="534" src="../media/hairshaper-mustache.mp4#t=0.1"></video><figcaption><p>Changing the shape of the mustache.</p></figcaption></figure>
+<h2 id="character-movement"><a href="#character-movement">Character movement</a></h2>
+<p>Pose the armature or change a shape key. Check the hairline, brows and eyelids while the skin moves. The hair follows the character’s skin. This attachment does not simulate swinging hair.</p>
+<figure class="loop"><video muted loop playsinline preload=metadata data-loop width="760" height="534" src="../media/hairshaper-moves.mp4#t=0.1"></video><figcaption><p>Watching the roots follow the character.</p></figcaption></figure>
+<h2 id="game-cards"><a href="#game-cards">Game cards</a></h2>
+<p>Open <strong>Export settings → Game cards</strong>. Start with <strong>Performance</strong>, <strong>Realistic</strong> or <strong>Cinematic</strong>. Switch between the strand and card previews while you adjust width, lift, cutoff and shine. Check for gaps at the parting and along the silhouette.</p>
+<figure class="loop"><video muted loop playsinline preload=metadata data-loop width="760" height="534" src="../media/hairshaper-cards.mp4#t=0.1"></video><figcaption><p>Making textured hair cards.</p></figcaption></figure>
+<h3 id="edit-and-export"><a href="#edit-and-export">Edit and export</a></h3>
+<p>In card editing, use <kbd>G</kbd> to move a card, <kbd>R</kbd> to turn it, <kbd>S</kbd> to change its width and <kbd>X</kbd> to delete it. Check the texture atlas and the scalp cap. Compare the four levels of detail at different viewing distances.</p>
+<p>Use <strong>Add rig</strong> for bones or <strong>Draw chains</strong> to place them by hand. Export the cards as GLB or FBX for a game engine such as Unity, Godot or Unreal.</p>
+<figure class="loop"><video muted loop playsinline preload=metadata data-loop width="760" height="534" src="../media/hairshaper-rig.mp4#t=0.1"></video><figcaption><p>Placing bones for the hair cards.</p></figcaption></figure>
+<h3 id="unreal-strands"><a href="#unreal-strands">Unreal strands</a></h3>
+<p>In Blender 5, choose <strong>Export Groom</strong> for an Alembic <code>.abc</code> groom. <strong>Send to Unreal</strong> transfers the character and strands with a material and binding.</p>
+<h2 id="solid-hair-for-printing"><a href="#solid-hair-for-printing">Solid hair for printing</a></h2>
+<p>Open <strong>Export settings → Solid hair</strong> and set the intended height in millimeters. Inspect the mesh from below as well as from the front. Use <strong>Shell over the scalp</strong>, or <strong>With the head</strong> for a combined piece.</p>
+<figure class="loop"><video muted loop playsinline preload=metadata data-loop width="684" height="480" src="../media/hairshaper-solid.mp4#t=0.1"></video><figcaption><p>Rotating the solid hair mesh to check the shape of the locks.</p></figcaption></figure>
+<p>For a hollow resin print, check the drain holes. Export STL or 3MF. Inspect the result in your slicer and check for open edges and disconnected pieces before printing.</p>
+<h2 id="troubleshooting"><a href="#troubleshooting">Troubleshooting</a></h2>
+<ul><li><strong>No new strands appear.</strong> Select the correct layer, check its eye, inspect <strong>Keep clear</strong> and press <strong>Grow</strong>.</li><li><strong>Only one lock changes color.</strong> Clear the guide selection and edit the layer again. Use Material Preview to see the gradient.</li><li><strong>Grooming slows down.</strong> Reduce the viewport share under <strong>More</strong> and grow on demand while you edit.</li><li><strong>A control is missing.</strong> Close the floating card and check the HairShaper sidebar for <strong>Flow</strong>, <strong>Volume</strong>, <strong>Spread</strong> and the cards’ <strong>Textures</strong> folder.</li></ul>
+<h2 id="credits"><a href="#credits">Credits</a></h2>
+<p>The demonstrations use <a href="https://sketchfab.com/3d-models/generic-woman-ff5571cf3b484f4385c305e0cd70ad21">Generic Woman</a> and <a href="https://sketchfab.com/3d-models/generic-man-9b4527d4bc524c31bed48054f0c04b71">Generic Man</a> by <a href="https://sketchfab.com/scanlabstudio">Scanlab Photogrammetry Inc.</a>, licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The models were scaled, joined and cropped to busts for demonstration. They are not included in the add-on.</p>
+<footer><a href="../uvanish/">Next: UVanish</a></footer></main></div>
+<script src="../assets/site.js" data-up="../"></script>
+</body>
+</html>
