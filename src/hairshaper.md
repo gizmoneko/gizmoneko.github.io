@@ -1,5 +1,5 @@
 title: HairShaper Studio
-line: Grow and groom hair in Blender, then make game cards or a solid mesh for printing
+line: Grow, groom and animate hair in Blender. Make game cards or a solid mesh for printing.
 needs: Blender 4.2 or newer · Windows, Linux and macOS · See testing notes below
 cover: hairshaper
 
@@ -9,7 +9,9 @@ HairShaper Studio 0.1.0 grows strands on a character mesh. Try a style first to 
 
 !youtube JDXcEMtZXU4 | HairShaper Studio in Blender · Silent walkthrough by gizmoneko | 16:33
 
-!chapters JDXcEMtZXU4 | 00:00 The card | 00:49 Styles | 01:54 Styles in parts | 02:51 Painting | 03:50 Guides | 04:37 Guide brushes | 05:53 Drawing hair by hand | 06:38 Partings, ties and buns | 07:34 Braids | 08:34 Curls on a guide | 09:16 Curl and clumps | 10:45 Color | 11:58 Beards, brows and lashes | 13:24 It follows the character | 13:39 Game cards | 14:41 Rig, export and Unreal | 15:32 Solid hair for 3D printing | 16:17 HairShaper Studio
+The film shows the game card rig at 14:41. For editable hair curves, see [Strand rig and motion](#strand-rig-and-motion) below.
+
+!chapters JDXcEMtZXU4 | 00:00 The card | 00:49 Styles | 01:54 Styles in parts | 02:51 Painting | 03:50 Guides | 04:37 Guide brushes | 05:53 Drawing hair by hand | 06:38 Partings, ties and buns | 07:34 Braids | 08:34 Curls on a guide | 09:16 Curl and clumps | 10:45 Color | 11:58 Beards, brows and lashes | 13:24 It follows the character | 13:39 Game cards | 14:41 Card rig, export and Unreal | 15:32 Solid hair for 3D printing | 16:17 HairShaper Studio
 
 ## Install
 
@@ -128,9 +130,45 @@ Add a **Mustache** layer. Paint under the nose and check the upper lip from the 
 
 ## Character movement
 
-Pose the armature or change a shape key. Check the hairline, brows and eyelids while the skin moves. The hair follows the character’s skin. This attachment does not simulate swinging hair.
+Pose the armature or change a shape key. Check the hairline, brows and eyelids while the skin moves. The roots follow the skin. Add a strand rig to give the ends their own motion.
 
 !loop hairshaper-moves.mp4 | Watching the roots follow the character.
+
+## Strand rig and motion
+
+A ponytail trails a quick head turn and swings back as the head stops. The two sides below use the same animation. Watch the tip when the head changes direction.
+
+!picture hairshaper-sway.gif | The left ponytail follows the head. Automatic sway adds lag and rebound on the right.
+
+### Rig a groom
+
+1. Grow a scalp or beard layer. In Object Mode, select the layer and open **Strand rig and motion** in the HairShaper sidebar or floating panel.
+2. Choose **Add strand rig**. HairShaper places bone chains and assigns weights to the hair curves. The groom stays editable. You can skip the game card step.
+3. Leave **Head bone** blank for automatic detection. If the hair follows the wrong bone, pick the one that moves the scalp and press **Attach to head**. Do this again if you change the character rig.
+4. Animate the head or move the whole character. With **Automatic sway** enabled, play forward from the first frame. Use **Reset motion** to restart the preview.
+
+### Tune the swing
+
+Try changing one setting at a time. Both heads below make the same turn. Watch the last swing after they face forward again.
+
+!picture hairshaper-damping.gif | At 20% damping the ends keep swinging. At 85% they settle sooner.
+
+- **Inertia** sets how much the hair trails the motion. **Stiffness** sets how quickly it returns toward the groomed shape.
+- **Damping** reduces repeated swings. **Gravity** adds downward pull. **Max swing** limits the angle.
+- **Pinned roots** holds more of the hair near the scalp. **Smooth weights** blends the motion of nearby chains. Press **Update weights** after changing these settings.
+- **Group by locks** uses the shape of the groom and saved ties. Set **Max chains**, **Bones per chain** and **Minimum length** before binding. Regrowing updates the weights. For a different cut, save a copy and rebuild the rig to place new bones.
+
+### Pose, check contact and bake
+
+Select the strand armature in Pose Mode. Rotate and keyframe the **Lock** bones to direct individual locks. Automatic sway uses separate bones, so you can switch it off without losing your poses.
+
+For contact, place Sphere empties around the neck and shoulders. Parent them to the moving body and select their collection in **Collision spheres**. Contact acts on chain joints. Individual hairs can still pass through clothing or one another.
+
+Play forward for a live preview. Lower **Viewport share** if playback slows down. Jumping between frames or playing backward can reset the motion. Use **Bake sway** before scrubbing or rendering. This records the scene frame range to a separate NLA track. Use **Clear bake** to change the motion and bake again after edits. Your manual keyframes stay in place.
+
+**Remove strand rig** removes the rig and its poses from the layer. Save a copy first if you want to keep them.
+
+> Strand motion runs in Blender. It was tested on Windows and Linux. This feature has not been tested on either Mac build.
 
 ## Game cards
 
@@ -166,5 +204,7 @@ For a hollow resin print, check the drain holes. Export STL or 3MF. Inspect the 
 - **A control is missing.** Close the floating card and check the HairShaper sidebar for **Flow**, **Volume**, **Spread** and the cards’ **Textures** folder.
 
 ## Credits
+
+The motion comparisons use a head from Blender Studio’s Human Base Meshes with new grooms and animation. The character is for demonstration only.
 
 The demonstrations use [Generic Woman](https://sketchfab.com/3d-models/generic-woman-ff5571cf3b484f4385c305e0cd70ad21) and [Generic Man](https://sketchfab.com/3d-models/generic-man-9b4527d4bc524c31bed48054f0c04b71) by [Scanlab Photogrammetry Inc.](https://sketchfab.com/scanlabstudio), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The models were scaled, joined and cropped to busts for demonstration. They are not included in the add-on.
