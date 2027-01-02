@@ -162,7 +162,11 @@ Try changing one setting at a time. Both heads below make the same turn. Watch t
 
 Select the strand armature in Pose Mode. Rotate and keyframe the **Lock** bones to direct individual locks. Automatic sway uses separate bones, so you can switch it off without losing your poses.
 
-For contact, place Sphere empties around the neck and shoulders. Parent them to the moving body and select their collection in **Collision spheres**. Contact acts on chain joints. Individual hairs can still pass through clothing or one another.
+A ponytail swings from the tie. **Tail contact** checks the moving character mesh and steers the tail away from a shoulder. Once the tail clears the shoulder, it swings freely again. Turn this off if you want to handle contact yourself.
+
+For extra control, place Sphere empties around the neck and shoulders. Parent them to the moving body and select their collection in **Collision spheres**. Adjust each sphere to fit the outline of the body or clothing. HairShaper checks along the bones. Individual hairs can still pass through clothing or one another.
+
+Older scenes keep their existing guides and bakes. To try the new fall, keep a copy of the old layer and apply the ponytail or pigtails style on a new layer. Grow the strands, add a new strand rig and bake the motion again.
 
 Play forward for a live preview. Lower **Viewport share** if playback slows down. Jumping between frames or playing backward can reset the motion. Use **Bake sway** before scrubbing or rendering. This records the scene frame range to a separate NLA track. Use **Clear bake** to change the motion and bake again after edits. Your manual keyframes stay in place.
 
